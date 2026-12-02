@@ -332,7 +332,7 @@ button.go:hover,button.sun:hover{background:#f5cd84}
    <div class="st" id="tCash"><span>เงินสด</span><b id="vCash">-</b><small class="sub" id="vProf"></small></div>
    <div class="st" id="tLoad"><span>ลูกค้า (คาด)</span><b><span id="vCust">-</span><small id="vCap"></small></b><div class="bar"><i id="vLoad"></i></div></div>
    <div class="st"><span>ชื่อเสียง</span><b id="vRep">-</b></div>
-   <div class="st" id="tStreak"><span>ขาดทุนติดกัน</span><b id="vStreak">0<small> / 3</small></b><div class="segs" id="vSegs"><i></i><i></i><i></i></div></div>
+   <div class="st" id="tStreak"><span>เงินพอใช้</span><b id="vStreak">ไม่ขาดทุน</b><div class="segs" id="vSegs"><i></i><i></i><i></i></div></div>
   </div>
  </header>
  <div class="rivals" id="rivals"></div>
@@ -843,6 +843,11 @@ function renderMap(){
 function tween(id,to,f){const el=$(id),from=UI.num[id];UI.num[id]=to;
  if(from===undefined||RM||from===to){el.textContent=f(to);return}
  const t0=performance.now(),d=500;const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=f(from+(to-from)*e);if(k<1&&UI.num[id]===to)requestAnimationFrame(step)};requestAnimationFrame(step)}
+// how long the cash lasts: the real danger, instead of a raw loss streak
+function runway(s,fc){const p=fc?fc.profit:s.lastProfit||0;
+ if(s.cash<0){const left=Math.max(0,3-s.streak);return{lab:'เงินติดลบ',v:p<0?(left<=1?'ล้มถ้าขาดทุนอีก':'ขาดทุนได้อีก '+(left-1)):'กำไรกู้คืน',bad:true,segs:Math.min(3,s.streak)}}
+ if(p>=0)return{lab:'เงินพอใช้',v:'ไม่ขาดทุน',bad:false,segs:0};
+ const n=Math.max(1,Math.ceil(s.cash/-p));return{lab:'เงินพอใช้',v:'อีก ~'+n+'<small> ไตรมาส</small>',bad:n<=2,segs:n<=1?3:n<=2?2:n<=4?1:0}}
 function renderHUD(){
  const s=me(G);$('hud').hidden=!s;$('news').hidden=!s;$('rivals').hidden=!s;if(!s)return;
  $('bname').textContent=s.name;$('paschip').textContent='Passive: '+BRANDS[s.brand].pas.n;$('bdot').style.background=s.color;
@@ -854,8 +859,8 @@ function renderHUD(){
  if(fc){const p=$('vProf');p.textContent=(fc.profit>=0?'+':'')+money(fc.profit)+' ไตรมาสนี้';p.style.color=fc.profit<0?'var(--warn)':'var(--good)'}
  $('vLoad').style.width=Math.min(100,load*100)+'%';$('vLoad').style.background=load>1?'var(--warn)':'var(--ink)';$('tLoad').classList.toggle('bad',load>1);
  $('vRep').textContent=s.rep.toFixed(1)+' ดาว';
- $('vStreak').innerHTML=s.streak+'<small> / 3</small>';$('tStreak').classList.toggle('bad',s.streak>0&&s.cash<0);
- [...$('vSegs').children].forEach((el,k)=>el.classList.toggle('on',k<s.streak));
+ const rw=runway(s,fc);$('tStreak').querySelector('span').textContent=rw.lab;$('vStreak').innerHTML=rw.v;$('tStreak').classList.toggle('bad',rw.bad);
+ [...$('vSegs').children].forEach((el,k)=>el.classList.toggle('on',k<rw.segs));
  $('rivals').innerHTML=G.shops.filter(x=>!x.me).map(x=>`<button class="rv${x.alive?'':' dead'}" data-rv="${x.id}" style="--c:${x.color}"><i></i><b>${esc(x.name)}</b>${x.rep.toFixed(1)} ดาว</button>`).join('');
  const r=G.rumor;let n=G.over?'':G.events.map(e=>`<div class="ev">${esc(e)}</div>`).join('');
  if(r&&!G.over)n+=`<div class="ru">ข่าวลือ: ${esc(r.name)} เตรียม${esc(CARDS[r.k].n)} ${r.checked?(r.real?'(เช็กแล้ว: จริง)':'(เช็กแล้ว: ไม่จริง)'):'(ยังไม่ยืนยัน)'}</div>`;
@@ -1036,7 +1041,7 @@ function mySheet(){const s=me(G),fc=UI.fc||{},alive=G.shops.filter(x=>x.alive);
  const row=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;
  const holds=G.hold?G.hold.filter(x=>x===s.id).length:0,sups=(G.sups||[]).filter(x=>x.owner===s.id);
  let h=`<h2 style="color:${s.color}">${esc(s.name)}</h2>`;
- h+=`<h3>เป้าหมาย</h3><div class="kv">${row('รอดให้ครบ '+MAXT+' ไตรมาส','ตอนนี้ไตรมาส '+Math.min(G.turn,MAXT))}${row('ขาดทุนติดกัน (ครบ 3 ตอนเงินติดลบ = แพ้)',s.streak+' / 3')}${row('เจ้าตลาด: ลูกค้า 40% ของคนที่ซื้อ','ตอนนี้ '+Math.round(share*100)+'%')}${row('แบรนด์ที่คนรัก: ชื่อเสียง 4.3 ดาว','ตอนนี้ '+s.rep.toFixed(1))}${(()=>{const c=conquest(G);return row('ผูกขาดตลาด (จบเกมทันที): ฐานครบ '+c.needD+' ย่าน, '+c.need+' ช่อง และลูกค้า '+Math.round(CONQ.share*100)+'%',c.have+'/'+c.needD+' ย่าน, '+c.cells+'/'+c.need+' ช่อง, '+Math.round(c.share*100)+'%')})()}${row('กำไรสูงสุด: เงินสดมากที่สุด','อันดับ '+rank+' จาก '+alive.length)}</div>`;
+ h+=`<h3>เป้าหมาย</h3><div class="kv">${row('รอดให้ครบ '+MAXT+' ไตรมาส','ตอนนี้ไตรมาส '+Math.min(G.turn,MAXT))}${row('ไม่ล้ม: แพ้เมื่อเงินติดลบและขาดทุนติดกันครบ 3 ไตรมาส',s.cash<0?'ติดลบ ขาดทุนติดกัน '+s.streak+' ไตรมาส':'เงินยังเป็นบวก')}${row('เจ้าตลาด: ลูกค้า 40% ของคนที่ซื้อ','ตอนนี้ '+Math.round(share*100)+'%')}${row('แบรนด์ที่คนรัก: ชื่อเสียง 4.3 ดาว','ตอนนี้ '+s.rep.toFixed(1))}${(()=>{const c=conquest(G);return row('ผูกขาดตลาด (จบเกมทันที): ฐานครบ '+c.needD+' ย่าน, '+c.need+' ช่อง และลูกค้า '+Math.round(CONQ.share*100)+'%',c.have+'/'+c.needD+' ย่าน, '+c.cells+'/'+c.need+' ช่อง, '+Math.round(c.share*100)+'%')})()}${row('กำไรสูงสุด: เงินสดมากที่สุด','อันดับ '+rank+' จาก '+alive.length)}</div>`;
  {const{counts,total}=myMix(),mx=Math.max(1,...counts);const idr=[0,1,2].map(k=>[TAGS[k],counts[k]]).sort((a,b)=>b[1]-a[1]),inr=[3,4,5,6,7,8,9].map(k=>[TAGS[k],counts[k]]).sort((a,b)=>b[1]-a[1]);
   h+=`<h3>ลูกค้าของเรา ราว ${fmt(total)} คน</h3><p style="font-size:12px;color:var(--mute);margin:-4px 0 8px">คาดจากไตรมาสนี้ คนหนึ่งมีหลายแท็ก ตัวเลขจึงรวมกันเกินจำนวนคน</p><p style="font-size:12px;color:var(--mute);margin:6px 0 4px">ตัวตน</p>${mixBars(idr,mx)}<p style="font-size:12px;color:var(--mute);margin:10px 0 4px">ความสนใจ</p>${mixBars(inr,mx)}`}
  h+=`<h3>สินค้า</h3><div class="kv">${row('ระดับราคา',PNAME[s.pl]+' ราว ฿'+fmt(Math.round(perCust/10)*10)+' ต่อลูกค้า')}${row('คุณภาพ',qOf(G,s)+' / '+(supOf(G,s,'quality')?5:4))}${row('ชื่อเสียง',s.rep.toFixed(1)+' ดาว')}${row('ความผูกพันลูกค้า',Math.round(s.loyalty*100)+'%')}${row('ส่งได้ไกลขึ้น',s.reach?'+'+s.reach+' ช่อง':'ยังไม่มี')}${row('พนักงาน',s.staff+' คน')}</div>`;
@@ -1076,7 +1081,7 @@ function snap(){try{window.claude?.hot?.snapshot?.(()=>G)}catch(e){}}
 // tutorial mode: one short step at a time, most steps wait for the player to do the thing
 const TUT=[
  {wait:'placed',pos:'top',text:'เลือกช่องที่มีเส้นเหลืองเพื่อเปิดร้านแรก กดค้างช่องไหนก็ได้เพื่อดูว่าย่านนั้นมีคนแบบไหน'},
- {sel:'.stats',pos:'bottom',text:'แถบนี้คือสถานะร้าน เงินสด ลูกค้าที่คาดไตรมาสนี้ ชื่อเสียง และขาดทุนติดกัน แพ้เมื่อขาดทุนติดกัน 3 ไตรมาสตอนเงินติดลบ'},
+ {sel:'.stats',pos:'bottom',text:'แถบนี้คือสถานะร้าน เงินสด ลูกค้าที่คาดไตรมาสนี้ ชื่อเสียง และเงินพอใช้อีกกี่ไตรมาส แพ้เมื่อเงินติดลบแล้วยังขาดทุนติดกันครบ 3 ไตรมาส'},
  {sel:'#rivals',wait:'rival',pos:'bottom',text:'นี่คือคู่แข่ง เล่นด้วยกติกาเดียวกับเรา แตะชื่อร้านเพื่อดูนิสัยและค่าสถานะ'},
  {sel:'#hand',wait:'played',pos:'top',text:'แตะการ์ดสองครั้งเพื่อใช้ ครั้งแรกการ์ดจะยกขึ้น ครั้งที่สองคือยืนยัน กดค้างเพื่อดูรายละเอียด ลองใช้สักใบ'},
  {sel:'.board',wait:'survey',pos:'top',text:'จุดบนช่องบอกแค่ว่าคนเยอะแค่ไหน ใช้การ์ด "ส่งทีมสำรวจ" แล้วแตะช่อง เพื่อดูแท็กลูกค้าจริงในไตรมาสหน้า'},
