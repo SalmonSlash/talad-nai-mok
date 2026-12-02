@@ -625,6 +625,8 @@ function cardSkip(G,s,k){const C=CARDS[k];
  return null}
 function discardPlayed(G,k){if(!CARDS[k].once)G.disc.push(k)}
 function removeCard(G,k){let i=G.disc.indexOf(k);if(i>=0){G.disc.splice(i,1);return true}i=G.deck.indexOf(k);if(i>=0){G.deck.splice(i,1);return true}return false}
+// reward card goes straight into this quarter's hand (it joins the deck after use)
+function takeReward(G,k){G.hand.push(k)}
 function draw(G,n){const s=me(G),skipped=[];let tries=0;
  while(G.hand.length<n&&tries++<60){
   if(!G.deck.length){if(!G.disc.length)break;G.deck=G.disc.sort(()=>rnd(G)-.5);G.disc=[]}
@@ -1032,7 +1034,7 @@ function showReport(){const rp=UI.report;if(!rp)return;
  if(s.brand==='seaweed')h+='<h3>อ่านยอดขาย: แท็กของลูกค้าเรา</h3>'+tagChips(rp.mix,Math.max(1,rp.demand));
  h+='<ul class="notes">'+notes.map(n=>`<li title="${esc(n)}">${esc(n)}</li>`).join('')+'</ul>';
  if(G.over){h+=`<div class="row"><button class="go" id="final">ดูผลทั้งเกม</button></div>`;sheet(h);return}
- h+=`<h3>เลือกการ์ดใหม่ใส่เด็ค 1 ใบ</h3><div class="rep-min"><button class="ghost" data-a="minrep">ย่อไว้ก่อน ไปดูแผนที่</button></div><div class="offer">`+rp.offer.map(k=>`<button class="card" data-o="${k}" style="--cc:${CAT[CARDS[k].cat].c}">${cardFace(k)}</button>`).join('')+`</div><p id="odesc" style="min-height:44px;font-size:14px;color:var(--mute)">แตะการ์ดเพื่อดูรายละเอียด แล้วกดเลือก</p><div class="row"><button class="ghost" id="cutcard">คัดการ์ดออกแทน</button><button class="ghost" id="skip">ไม่เอา</button><button class="go" id="takeo" disabled>เลือกการ์ดนี้</button></div>`;
+ h+=`<h3>เลือกการ์ดใหม่ 1 ใบ ขึ้นมือทันที</h3><div class="rep-min"><button class="ghost" data-a="minrep">ย่อไว้ก่อน ไปดูแผนที่</button></div><div class="offer">`+rp.offer.map(k=>`<button class="card" data-o="${k}" style="--cc:${CAT[CARDS[k].cat].c}">${cardFace(k)}</button>`).join('')+`</div><p id="odesc" style="min-height:44px;font-size:14px;color:var(--mute)">แตะการ์ดเพื่อดูรายละเอียด แล้วกดเลือก</p><div class="row"><button class="ghost" id="cutcard">คัดการ์ดออกแทน</button><button class="ghost" id="skip">ไม่เอา</button><button class="go" id="takeo" disabled>เลือกการ์ดนี้</button></div>`;
  sheet(h);UI.sheetKind='report'}
 
 function mySheet(){const s=me(G),fc=UI.fc||{},alive=G.shops.filter(x=>x.alive);
@@ -1087,7 +1089,7 @@ const TUT=[
  {sel:'.board',wait:'survey',pos:'top',text:'จุดบนช่องบอกแค่ว่าคนเยอะแค่ไหน ใช้การ์ด "ส่งทีมสำรวจ" แล้วแตะช่อง เพื่อดูแท็กลูกค้าจริงในไตรมาสหน้า'},
  {sel:'.board',wait:'hex',pos:'top',text:'แถบเล็กใต้ช่องคือส่วนแบ่ง ใครกินลูกค้าช่องนั้นไปเท่าไหร่ แตะช่องไหนก็ได้เพื่อดู'},
  {sel:'#end',wait:'endTurn',pos:'top',text:'ใช้กำลังทีม (จุดสีเหลือง) พอแล้ว กด "จบไตรมาส" เพื่อดูผล'},
- {wait:'reward',pos:'top',text:'เลือกการ์ดใหม่ใส่เด็ค 1 ใบ หรือคัดการ์ดที่ไม่อยากได้ออก จะย่อไว้ไปดูแผนที่ก่อนก็ได้'},
+ {wait:'reward',pos:'top',text:'เลือกการ์ดใหม่ 1 ใบ ใบนั้นจะขึ้นมือให้ใช้ไตรมาสนี้เลย แล้วเข้าเด็คหลังใช้ หรือคัดการ์ดที่ไม่อยากได้ออก จะย่อไว้ไปดูแผนที่ก่อนก็ได้'},
  {sel:'#mybtn',wait:'mysheet',pos:'bottom',text:'แตะ "ร้านเรา" เพื่อดูเป้าหมาย ลูกค้าแต่ละกลุ่ม และเงินที่คาดว่าจะได้ไตรมาสนี้'},
  {sel:'.board',pos:'top',text:'วงกลมบนแผนที่คือซัพพลายเออร์ ใช้การ์ดทำสัญญาเพื่อยึดก่อนคู่แข่ง ยิ่งร้านใหญ่และอยู่ใกล้ ยิ่งมีโอกาสสำเร็จ'},
  {sel:'.board',pos:'top',text:'ช่องที่เรากินเกินครึ่งนานพอจะเป็นฐาน มีธงสีร้านเรา ลูกค้าย้ายออกยาก มีฐานครบทุกย่านและได้ลูกค้า 70% ของเมือง = ผูกขาดตลาด ชนะทันที'},
@@ -1163,7 +1165,7 @@ function onClick(e){
  if(id==='end'){clearSel();const rp=endTurn(G);render();report(rp);tutEvent('endTurn');return}
  // offer
  if(t.dataset.o!==undefined){document.querySelectorAll('.offer .card').forEach(c=>c.classList.toggle('pickd',c===t));const C=CARDS[t.dataset.o];$('odesc').innerHTML=`<b>${esc(C.n)}</b> ${esc(C.d)}`;$('takeo').disabled=false;$('takeo').dataset.k=t.dataset.o;return}
- if(id==='takeo'){tutEvent('reward');UI.offerPending=false;UI.report=null;G.disc.push(t.dataset.k);closeSheet();toast('ใส่ '+CARDS[t.dataset.k].n+' ลงเด็คแล้ว');render();return}
+ if(id==='takeo'){tutEvent('reward');UI.offerPending=false;UI.report=null;takeReward(G,t.dataset.k);if(UI.hid.length===G.hand.length-1)UI.hid.push(++UI.uid);closeSheet();toast('ได้ '+CARDS[t.dataset.k].n+' ขึ้นมือแล้ว ใช้ได้ไตรมาสนี้เลย');render();return}
  if(id==='cutcard'){cutSheet();return}
  if(id==='cutback'){showReport();return}
  if(t.dataset.cut!==undefined){tutEvent('reward');const k=t.dataset.cut;if(removeCard(G,k)){UI.offerPending=false;UI.report=null;closeSheet();toast('เอา'+CARDS[k].n+'ออกจากเด็คแล้ว');render()}return}
