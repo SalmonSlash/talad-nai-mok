@@ -77,7 +77,7 @@ button.go:hover,button.sun:hover{background:#f5cd84}
 .who i{width:10px;height:10px;border-radius:50%;flex:none}
 .paschip{font-size:12px;border-radius:999px;border:1px dashed var(--line2);background:transparent;color:var(--mute);min-height:28px;padding:1px 10px;margin-left:18px}
 .qt{display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-size:12px;color:var(--mute);white-space:nowrap;padding-top:4px}
-.track{display:flex;gap:2px}.track i{width:5px;height:4px;border-radius:2px;background:var(--s3)}.track i.done{background:var(--mute)}.track i.now{background:var(--acc);width:10px}
+.track{display:flex;gap:2px}.track i{width:4px;height:4px;border-radius:2px;background:var(--s3)}.track i.done{background:var(--mute)}.track i.now{background:var(--acc);width:10px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:12px;background:var(--line);border-radius:14px;overflow:hidden}
 .st{background:var(--s1);padding:8px 10px;transition:background .3s}
 .st>span{display:block;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -116,7 +116,10 @@ button.go:hover,button.sun:hover{background:#f5cd84}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--s1);border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -10px 30px #0004;transition:transform .35s var(--ease)}
 .dock.hide{transform:translateY(110%)}
 .dock-in{max-width:760px;margin:0 auto;position:relative}
-.dtick{color:var(--mute);font-size:12.5px;line-height:1.4;padding:10px 16px 0;height:46px;overflow:hidden}
+.dtick{color:var(--mute);font-size:12.5px;line-height:1.4;padding:10px 12px 0 16px;height:46px;overflow:hidden;display:flex;gap:10px;align-items:flex-start}
+.dtick #tickt{flex:1;min-width:0}
+.rdbtn{flex:none;min-height:34px;padding:2px 12px;border-radius:999px;font-size:13px;background:var(--s2);border:1px solid var(--line2);color:var(--ink)}
+.rdbtn:disabled{opacity:.45}
 .dtick span{transition:opacity .3s;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dtick span.fade{opacity:0}
 .ctrl{display:flex;align-items:center;gap:6px;padding:8px 14px 4px}
@@ -205,10 +208,11 @@ button.go:hover,button.sun:hover{background:#f5cd84}
 .rcard p{margin:2px 0 0;font-size:13px;color:var(--mute)}
 
 /* our shop sheet */
-.who-btn{display:flex;align-items:center;gap:8px;background:transparent;border:0;padding:0;min-height:36px;font:500 19px/1.15 Mitr,sans-serif;white-space:nowrap}
-.who-btn:hover{background:transparent}
+.who-btn{display:flex;align-items:center;gap:8px;background:var(--s2);border:1.5px solid var(--bc,var(--line2));padding:4px 5px 4px 12px;border-radius:999px;min-height:44px;font:500 17px/1.15 Mitr,sans-serif;max-width:100%;white-space:nowrap;box-shadow:0 0 0 4px color-mix(in srgb,var(--bc,#fff) 14%,transparent)}
+.who-btn:hover{background:var(--s3)}
 .who-btn i{width:10px;height:10px;border-radius:50%;flex:none}
-.who-btn .more{font:400 12px "IBM Plex Sans Thai",sans-serif;color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:0 8px}
+.who-btn .more{font:500 13px "IBM Plex Sans Thai",sans-serif;color:#111;background:var(--bc,var(--ink));border-radius:999px;padding:3px 12px}
+.who-btn .more::after{content:" ›"}
 .kv{display:flex;flex-direction:column;gap:2px}
 .kv div{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:3px 0}
 .kv span{color:var(--mute)}
@@ -298,9 +302,10 @@ button.go:hover,button.sun:hover{background:#f5cd84}
 .float{animation:up 1.4s ease-out forwards}
 @keyframes up{to{transform:translateY(-26px);opacity:0}}
 /* mode picker and tutorial bubble */
-.modes{display:flex;gap:6px;justify-content:center;margin:0 0 10px}
-.modes button{min-height:36px;padding:2px 14px;border-radius:999px;font-size:13px;background:transparent;color:var(--mute)}
+.modes{display:flex;gap:8px;justify-content:center;margin:0 auto 10px;width:min(100%,360px)}
+.t-foot .modes button{min-width:0;flex:1;min-height:40px;padding:2px 12px;border-radius:999px;font-size:14px;background:transparent;color:var(--mute)}
 .modes button.on{background:var(--s3);color:var(--ink);border-color:var(--pick)}
+.modes button small{font-size:11px;margin-left:4px;padding:1px 6px;border-radius:999px;background:var(--pick);color:#111}
 .tut{position:fixed;left:50%;transform:translateX(-50%);width:min(94vw,480px);z-index:35;background:#2f3a35;border:1px solid var(--pick);border-radius:16px;padding:10px 14px;box-shadow:0 12px 32px #0008;font-size:14px}
 .tut.top{top:max(10px,env(safe-area-inset-top))}
 .tut.bottom{bottom:calc(var(--dockh,0px) + 14px)}
@@ -310,6 +315,76 @@ button.go:hover,button.sun:hover{background:#f5cd84}
 .tut-hl{outline:2px solid var(--pick);outline-offset:3px;border-radius:14px;animation:tutpulse 1.4s ease-in-out infinite}
 @keyframes tutpulse{50%{outline-color:transparent}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* quality dots under reputation */
+.st .sub .qd{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--s3);margin-left:3px;vertical-align:middle}
+.st .sub .qd.on{background:var(--good)}
+/* redraw sits in the dock */
+.deckbtn.rd{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.deckbtn.rd small{font-size:10px;color:var(--mute)}
+.codebox{width:100%;min-height:120px;font:12px/1.4 ui-monospace,monospace;background:var(--s1);color:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:10px;word-break:break-all}
+/* card detail: bigger, clearer */
+.insp.card-mode{border-top:4px solid var(--cc,var(--line2));padding:16px 18px 14px}
+.insp.card-mode .i-head h3{font:500 23px/1.2 Mitr,sans-serif}
+.insp.card-mode .i-tag{font-size:13px;padding:2px 10px;margin-top:6px}
+.insp .i-cost.big{flex-direction:column;align-items:flex-end;gap:4px}
+.i-cost .chip{display:inline-flex;align-items:center;gap:5px;background:var(--s3);color:var(--ink);border-radius:999px;padding:3px 10px;font:500 14px Mitr,sans-serif}
+.insp.card-mode .i-body{font-size:16.5px;line-height:1.6;background:var(--s1);border-left:4px solid var(--cc,var(--line2));border-radius:10px;padding:10px 12px;margin:10px 0 8px;color:var(--ink)}
+.insp.card-mode .lore{font-size:13.5px;line-height:1.5}
+.insp.card-mode .i-why{font-size:15px;font-weight:500}
+.insp.card-mode .i-act .go{min-height:46px;padding:0 22px;font-size:16px}
+
+#bname{overflow:hidden;text-overflow:ellipsis;max-width:9.5em}
+.whobox{min-width:0;flex:1}
+.st .sub .qd{width:6px;height:6px;margin-left:2px}
+
+/* ---------- v3.7: tools, charts, legend, skills, theme ---------- */
+.tools{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.tb{min-height:30px;padding:1px 10px;font-size:12px;border-radius:999px;background:transparent;color:var(--mute);border:1px solid var(--line2)}
+.t-tools{justify-content:center;margin:0 0 8px}
+.chart{display:block;width:100%;height:auto;margin:4px 0 0}
+.ch-t{font:500 10px Mitr,sans-serif;fill:var(--ink)}
+.lg{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.lg:first-of-type{border-top:0}
+.lg-i{flex:none;background:var(--s2);border-radius:10px;padding:3px}
+.lg b{display:block;font-size:14px}
+.lg span{display:block;font-size:12.5px;color:var(--mute);line-height:1.4}
+.lgp{font-size:13px;line-height:1.5;margin:8px 0}
+.rv-n{margin-left:2px;padding-left:6px;border-left:1px solid var(--line2);color:var(--mute)}
+#vOver{color:var(--warn);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-ch{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.cf-ch b{color:var(--acc)}
+.sk-r{display:block;font-style:normal;font-size:10.5px;color:var(--acc);margin-top:1px}
+.sk.ready{animation:skglow 2.4s ease-in-out infinite}
+@keyframes skglow{50%{box-shadow:0 0 0 3px #f0c06a44}}
+.news .ev{white-space:normal;overflow:visible;text-overflow:clip}
+.news .ev::before{top:.6em}
+@media(prefers-reduced-motion:reduce){.sk.ready{animation:none}}
+
+/* spotlight tutorial */
+#spot{position:fixed;z-index:34;border-radius:14px;pointer-events:none;box-shadow:0 0 0 100vmax rgba(8,7,12,.8);outline:2px solid var(--pick);transition:left .3s var(--ease),top .3s var(--ease),width .3s var(--ease),height .3s var(--ease)}
+#spot.none{left:50%;top:50%;width:0;height:0;outline:0;box-shadow:none}
+#spot.nudge{animation:nudge .35s}
+@keyframes nudge{25%{outline-width:6px}50%{outline-width:2px}75%{outline-width:6px}}
+.tut .skipstep{background:transparent;border:0;color:var(--mute);min-height:30px;padding:0 6px;font-size:12px;text-decoration:underline}
+.tut-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:8px}
+
+/* light theme: black and white */
+[data-theme=light]{--bg:#f3f1ed;--s1:#ffffff;--s2:#ebe8e2;--s3:#dcd8d0;--line:#00000014;--line2:#00000029;--ink:#18171c;--mute:#625d6b;--acc:#18171c;--acc-ink:#ffffff;--warn:#c4501f;--good:#1f8a57;--pick:#1f8a57;--pick-ink:#ffffff}
+[data-theme=light] button.go:hover,[data-theme=light] button.sun:hover{background:#3a3844}
+[data-theme=light] .tut{background:#eaf3ed}
+[data-theme=light] .veil{background:#f3f1edcc}
+[data-theme=light] .toast{background:#18171c;color:#fff}
+[data-theme=light] .dock{box-shadow:0 -10px 30px #0000001a}
+[data-theme=light] .cf-ch b,[data-theme=light] .sk-r{color:var(--ink)}
+[data-theme=light] #spot{box-shadow:0 0 0 100vmax rgba(240,238,233,.82)}
+[data-theme=light] .st.bad b,[data-theme=light] #vOver{color:var(--warn)}
+body[data-tut=top] .toast{top:auto;bottom:calc(var(--dockh,0px) + 14px);transform:translate(-50%,160%)}
+body[data-tut=top] .toast.show{transform:translate(-50%,0)}
+.tut-sheet .sheet{max-height:calc(100dvh - 190px)}
+.tut-sheet .veil{padding-top:170px}
+[data-theme=light] #spot.none{box-shadow:none}
+.hud>.tools{margin:2px 0 8px}
 </style>
 </head>
 <body>
@@ -321,17 +396,18 @@ button.go:hover,button.sun:hover{background:#f5cd84}
  </div>
  <div class="rail" id="rail" role="listbox" aria-label="แบรนด์"></div>
  <p class="foot" style="padding:0 20px">เดโมทดลอง ชื่อแบรนด์ในเกมเป็นชื่อสมมติที่ได้แรงบันดาลใจจากเคสจริง ตัวเลขในเกมไม่ใช่ข้อมูลจริง</p>
- <div class="t-foot"><div class="pick-info" id="pickinfo"></div><div class="modes" role="group" aria-label="โหมด"><button data-mode="normal" class="on">โหมดปกติ</button><button data-mode="tut">โหมดสอนเล่น</button></div><button class="sun" id="pickgo">เล่นแบรนด์นี้</button></div>
+ <div class="t-foot"><div class="pick-info" id="pickinfo"></div> <div class="tools t-tools"><button class="tb" data-a="snd"></button><button class="tb" data-a="thm"></button></div><div class="modes" role="group" aria-label="โหมด"><button data-mode="tut" class="on">โหมดสอนเล่น <small>แนะนำ</small></button><button data-mode="normal">โหมดปกติ</button></div><button class="sun" id="pickgo">เล่นแบรนด์นี้</button></div>
 </section>
 
 <div class="app" id="app">
  <header class="hud" id="hud">
+ <div class="tools"><button class="tb" id="legend" aria-label="อ่านสัญลักษณ์บนแผนที่">สัญลักษณ์</button><button class="tb" data-a="snd"></button><button class="tb" data-a="thm"></button></div>
   <div class="hud-top"><div class="whobox"><button class="who-btn" id="mybtn" aria-label="ดูร้านเรา"><i id="bdot"></i><span id="bname">ตลาดในหมอก</span><span class="more">ร้านเรา</span></button><button class="paschip" data-sk="pas" id="paschip">Passive</button></div>
    <div class="qt"><span id="qlab"></span><div class="track" id="qtrack"></div></div></div>
   <div class="stats">
    <div class="st" id="tCash"><span>เงินสด</span><b id="vCash">-</b><small class="sub" id="vProf"></small></div>
-   <div class="st" id="tLoad"><span>ลูกค้า (คาด)</span><b><span id="vCust">-</span><small id="vCap"></small></b><div class="bar"><i id="vLoad"></i></div></div>
-   <div class="st"><span>ชื่อเสียง</span><b id="vRep">-</b></div>
+   <div class="st" id="tLoad"><span>ลูกค้า (คาด)</span><b><span id="vCust">-</span><small id="vCap"></small></b><div class="bar"><i id="vLoad"></i></div><small class="sub" id="vOver"></small></div>
+   <div class="st"><span>ชื่อเสียง</span><b id="vRep">-</b><small class="sub" id="vQual"></small></div>
    <div class="st" id="tStreak"><span>เงินพอใช้</span><b id="vStreak">ไม่ขาดทุน</b><div class="segs" id="vSegs"><i></i><i></i><i></i></div></div>
   </div>
  </header>
@@ -344,12 +420,13 @@ button.go:hover,button.sun:hover{background:#f5cd84}
 <nav class="dock hide" id="dock" aria-label="การ์ดในมือ">
  <div class="dock-in">
   <div class="insp hide" id="insp" role="dialog" aria-live="polite"></div>
-  <div class="dtick" aria-live="polite"><span id="tickt"></span></div>
+  <div class="dtick" aria-live="polite"><span id="tickt"></span><span id="rdwrap"></span></div>
   <div class="ctrl" id="ctrl"></div>
   <div class="hand" id="hand"></div>
  </div>
 </nav>
 <div class="toast" id="toast" role="status"></div>
+<div id="spot" class="none"></div>
 <div class="tut" id="tut" hidden role="dialog" aria-live="polite"></div>
 <div id="veil"></div>
 <script id="core">
@@ -429,7 +506,7 @@ const CARDS={
  survey:{cat:'data',art:'สำรวจ',n:'ส่งทีมสำรวจ',ap:1,cost:5,tg:'survey',d:'สำรวจช่องที่เลือกและรอบๆ ผลมาไตรมาสหน้า ถ้าเหลือช่องที่ยังไม่รู้ไม่ถึง 7 ช่อง จะเปิดหมดทั้งเมือง',why:'ข้อมูลตลาดมีต้นทุนทั้งเงินและเวลา แต่ถูกกว่าการเดาผิด',
   act(G,s,t){if(unknownCount(G)<7){G.pend.push(-1);return'ทีมสำรวจจะเก็บข้อมูลที่เหลือทั้งเมือง ผลมาเมื่อจบไตรมาส'}G.pend.push(t);return'ทีมสำรวจออกเดินทางแล้ว ผลจะมาเมื่อจบไตรมาสนี้'}},
  target:{cat:'mkt',art:'เจาะกลุ่ม',n:'แคมเปญเจาะกลุ่ม',ap:1,cost:8,tg:'tag',d:'เลือก 1 แท็ก คนที่มีแท็กนั้นสนใจร้านเรามากขึ้น 3 ไตรมาส',why:'การตลาดที่พูดกับทุกคน มักไม่โดนใจใครเลย',act(G,s,t){addTB(s,t,1,3)}},
- staff:{cat:'ops',art:'พนักงาน',n:'จ้างพนักงาน',ap:1,cost:8,tg:null,d:'รับลูกค้าได้เพิ่ม 35 คน ค่าจ้าง 8k ต่อไตรมาส',why:'โตเร็วกว่าระบบรับไหวคือทางพังที่พบบ่อย',act(G,s){s.staff++}},
+ staff:{cat:'ops',art:'พนักงาน',n:'จ้างพนักงาน',ap:1,cost:8,tg:null,d:'รับลูกค้าได้เพิ่ม 35 คน ค่าจ้าง 8k ต่อไตรมาส ร้านละไม่เกิน 3 คน',why:'โตเร็วกว่าระบบรับไหวคือทางพังที่พบบ่อย',req(s){return s.staff>=3*s.branches.length?'พนักงานเต็มร้านแล้ว เปิดสาขาเพิ่มก่อน':null},act(G,s){s.staff++}},
  quality:{cat:'ops',art:'สูตรใหม่',n:'ปรับสูตร',ap:2,cost:12,tg:null,d:'คุณภาพ +1 สายสุขภาพและครอบครัวชอบ และคนชอบลองของใหม่สนใจ',why:'คุณภาพสะสมความเชื่อใจช้า แต่หายยาก',
   req:s=>s.q>=4?'คุณภาพสูงสุดแล้ว':null,act(G,s){s.q++;s.fresh=2}},
  loyalty:{cat:'mkt',art:'สะสมแต้ม',n:'บัตรสะสมแต้ม',ap:1,cost:8,tg:null,d:'ลูกค้าเดิมย้ายร้านยากขึ้น',why:'รักษาลูกค้าเก่าถูกกว่าหาลูกค้าใหม่',
@@ -490,7 +567,7 @@ const DEEP={
  creator:'การรับรู้ +18 ทุกช่องในเมือง ไม่สนระยะทาง',
  survey:'เมื่อจบไตรมาส เปิดจำนวนคนจริงและสัดส่วนแท็กของช่องที่เลือกและช่องติดกัน รวม 7 ช่อง',
  target:'แท็กที่เลือกได้ความชอบร้านเรา +1 นาน 3 ไตรมาส (ซ้อนได้ถึง +2.5)',
- staff:'รับลูกค้าได้ +35 คนต่อไตรมาส ค่าจ้าง 8k ทุกไตรมาสไปจนจบเกม ถ้าลูกค้าล้นเกินที่รับได้ ชื่อเสียงจะตก',
+ staff:'รับลูกค้าได้ +35 คนต่อไตรมาส จ้างได้สาขาละ 3 คน ค่าจ้าง 8k ทุกไตรมาสไปจนจบเกม ถ้าลูกค้าล้นเกินที่รับได้ ชื่อเสียงจะตก',
  quality:'คุณภาพ +1 (สูงสุด 4) รักสุขภาพได้ความชอบ +0.7 ต่อระดับ ครอบครัวและพรีเมียมรองลงมา ร้านนับเป็นของใหม่ 2 ไตรมาส และชื่อเสียงเป้าหมาย +0.45',
  loyalty:'ความผูกพัน +0.25 (สูงสุด 1) ลูกค้าที่เคยซื้อเรามีแนวโน้มซื้อต่อ ขาประจำได้ผลแรงสุด ล่าโปรกับชอบลองของใหม่ได้ผลน้อย',
  branch:'เปิดสาขาห่างไม่เกิน 2 ช่องจากร้านเดิม รับลูกค้า +120 ค่าเช่า 20k ต่อไตรมาส และขึ้น 10% ทุกต้นปี คนรอบสาขาเริ่มรู้จักเราทันที',
@@ -574,7 +651,7 @@ function me(G){return G.shops.find(s=>s.me)}
 function placePlayer(G,brand,at){
  const s=mkShop(G,0,BRANDS[brand].n,BRANDS[brand].c,at,{cash:START_CASH,rep:3.5,awb:40});
  s.me=true;s.brand=brand;s.cash-=SETUP;s.fresh=2;G.shops.unshift(s);
- Object.assign(G,{phase:'play',turn:1,deck:['flyer','flyer','promo','survey','survey','staff','quality','target','supplier'],hand:[],disc:[],ap:3,explored:[],spy:0});
+ Object.assign(G,{phase:'play',turn:1,deck:['flyer','flyer','promo','survey','survey','staff','branch','quality','target','supplier'],hand:[],disc:[],ap:3,explored:[],spy:0});
  if(brand==='seaweed')for(const j of within(at,1))G.hex[j].known=true;
  G.log.push({t:1,m:'เปิดร้านแรกที่'+DIS[G.hex[at].d].n+' ค่าตั้งร้าน '+SETUP+'k'});
  market(G);for(const x of G.shops)x.cap=capOf(G,x);
@@ -639,37 +716,86 @@ function draw(G,n){const s=me(G),skipped=[];let tries=0;
 
 function redraw(G){const s=me(G);if(G.redrawn||s.cash<3)return false;s.cash-=3;G.redrawn=true;G.disc.push(...G.hand);G.hand=[];draw(G,5);return true}
 // rival decision making
-function botPlan(G,b){let ap=3,cash=b.cash;const out=[];const load=b.demand/Math.max(1,capOf(G,b));
+// Two layers: a quick rule-based plan (botHeur), used inside simulations, and a
+// lookahead planner (botPlan) that tries several plans on a copy of the game,
+// plays two quarters forward and keeps the plan that leaves the shop strongest.
+
+const BOT_CARDS=['closebranch','branch','staff','quality','loyalty','pr','promo','creator','flyer','supplier','training','automation'];
+
+// best cells to advertise in: many people we don't serve yet, within reach
+function botFlyerCells(G,b){const sc=[];
+ for(let i=0;i<N;i++){if(dBr(b,i)>3)continue;let v=0;for(const j of within(i,1)){const h=G.hex[j];v+=h.pop*(1-b.share[j])*(dBr(b,j)<=3?1:.3)}sc.push([i,v])}
+ return sc.sort((x,y)=>y[1]-x[1]).map(x=>x[0])}
+function botBranchCells(G,b){
+ return targets(G,b,'branch').map(i=>{let v=0;for(const j of within(i,2))v+=G.hex[j].pop*(1-b.share[j])/(1+hd(i,j));
+  // prefer cells where the player is strong: steal, don't just spread
+  const m=me(G);if(m)v*=1+m.share[i]*.8;return[i,v]}).sort((x,y)=>y[1]-x[1]).map(x=>x[0])}
+
+function botTarget(G,b,k,alt){const C=CARDS[k];
+ if(C.tg==='branch'){const c=botBranchCells(G,b);return c.length?c[Math.min(alt,c.length-1)]:undefined}
+ if(C.tg==='sup'){const c=targets(G,b,'sup').sort((x,y)=>supChance(G,b,y)-supChance(G,b,x));return c.length?c[0]:undefined}
+ if(C.tg==='vis'||C.tg==='any'){const c=botFlyerCells(G,b);return c.length?c[Math.min(alt,c.length-1)]:undefined}
+ if(C.tg==='mybranch'){const c=targets(G,b,'mybranch').map(i=>[i,within(i,1).reduce((a,j)=>a+G.hex[j].pop*b.share[j],0)]).sort((x,y)=>x[1]-y[1]);return c.length?c[0][0]:undefined}
+ if(C.tg)return b.branches[0];
+ return null}
+
+function botOk(G,b,k,ap,cash){const C=CARDS[k];if(!C||C.ap>ap||C.cost>cash)return false;if(C.req&&C.req(b,G))return false;
+ if(k==='promo'&&b.promo>0)return false;return true}
+
+// rule-based plan, cheap; also the fallback
+function botHeur(G,b){let ap=3,cash=b.cash;const out=[];const load=b.demand/Math.max(1,capOf(G,b));
  const want=[];
- if(load>1.05&&cash>70&&b.branches.length<3)want.push('branch');
- if(load>.95)want.push('staff');
+ if(load>1.05&&cash>70&&b.branches.length<4)want.push('branch');
+ if(load>.92)want.push('staff');
  if(b.rep<3)want.push('pr');
- if(b.style==='burn'&&cash>80){want.push('promo','creator')}else{if(b.loyalty<.8)want.push('loyalty');if(b.q<3&&rnd(G)<.5)want.push('quality')}
- if(load<.8)want.push('flyer',rnd(G)<.4?'creator':'promo');
+ if(b.style==='burn'&&cash>80){want.push('creator','promo')}else{if(b.loyalty<.8)want.push('loyalty');if(b.q<3&&rnd(G)<.5)want.push('quality')}
+ if(load<.85)want.push('flyer',rnd(G)<.5?'creator':'flyer');
  if(G.turn>=2&&G.sups.some(x=>x.owner==null)&&rnd(G)<(G.sups.some(x=>x.owner===b.id)?.25:.5))want.unshift('supplier');
- for(const k of want){const C=CARDS[k];if(C.ap>ap||C.cost>cash+5||(C.req&&C.req(b,G)))continue;let t=null;
-  if(C.tg==='branch'){const c=targets(G,b,'branch').sort((x,y)=>G.hex[y].pop-G.hex[x].pop);if(!c.length)continue;t=c[0]}
-  else if(C.tg==='sup'){const c=targets(G,b,'sup').sort((x,y)=>supChance(G,b,y)-supChance(G,b,x));if(!c.length)continue;t=c[0]}
-  else if(C.tg)t=b.branches[0];
-  out.push({k,t});ap-=C.ap;cash-=C.cost;if(ap<=0)break}
+ let alt=0;
+ for(const k of want){if(!botOk(G,b,k,ap,cash-(b.cash<40?15:0)))continue;const t=botTarget(G,b,k,k==='flyer'?alt++:0);if(t===undefined)continue;
+  out.push({k,t});ap-=CARDS[k].ap;cash-=CARDS[k].cost;if(ap<=0)break}
  return out}
 
+// random plan built from useful cards, for the planner to try
+function botRandom(G,b){let ap=3,cash=b.cash-(b.cash<60?15:5);const out=[];const pool=BOT_CARDS.filter(k=>botOk(G,b,k,3,cash));let alt=0,tries=0;
+ while(ap>0&&pool.length&&tries++<8){const k=pool[Math.floor(rnd(G)*pool.length)];if(!botOk(G,b,k,ap,cash))continue;
+  const t=botTarget(G,b,k,k==='flyer'||k==='branch'?alt++:0);if(t===undefined)continue;
+  out.push({k,t});ap-=CARDS[k].ap;cash-=CARDS[k].cost}
+ return out}
+
+// how strong a shop is: cash, plus customers it keeps, plus standing
+function botScore(G,b){if(!b.alive)return -1e4;
+ // cash now, plus what the shop keeps earning each quarter (rent and wages keep coming)
+ return b.cash+3*(b.lastProfit||0)+12*(b.rep-3)-(b.cash<25?(25-b.cash)*2:0)}
+
+function botEval(G,id,plan){const C=structuredClone(G);C.noLook=true;const b=C.shops.find(x=>x.id===id);b.plan=plan;
+ for(let q=0;q<2&&!C.over&&b.alive;q++)endTurn(C);
+ return botScore(C,b)}
+
+function botPlan(G,b){
+ const base=botHeur(G,b);
+ if(G.noLook||(G.botLevel===0))return base;
+ const cands=[base,[]];const n=G.botLevel===1?4:8;for(let i=0;i<n;i++)cands.push(botRandom(G,b));
+ let best=base,bs=-Infinity;const seen=new Set();
+ for(const p of cands){const key=p.map(a=>a.k+'@'+a.t).join(',');if(seen.has(key))continue;seen.add(key);
+  const v=botEval(G,b.id,p);if(v>bs){bs=v;best=p}}
+ return best}
 // quarter flow: entrants, start of quarter, market, influence, forecast, end of quarter, results
 function maybeEntrant(G){G.entrants=G.entrants||0;if(G.turn<6||G.entrants>=2)return;let p=.04;if(G.shops.some(x=>!x.alive))p+=.06;if(rnd(G)>=p)return;
  const spots=[];for(let i=0;i<N;i++)if(canPlace(G,i)&&G.shops.every(x=>!x.alive||dBr(x,i)>=3))spots.push(i);if(!spots.length)return;
  const E=ENTRANTS[G.entrants],at=pick(G,spots),sh=mkShop(G,3+G.entrants,E.n,E.c,at,{desc:E.desc,cash:Math.round(150+rnd(G)*80),rep:3.4,style:E.style,awb:35,pl:E.pl});
- sh.q=E.style==='inc'?2:1;G.shops.push(sh);G.entrants++;G.events.push('คู่แข่งรายใหม่: '+E.n+' เปิดที่'+DIS[G.hex[at].d].n)}
+ sh.q=E.style==='inc'?2:1;G.shops.push(sh);G.entrants++;G.events.push('คู่แข่งรายใหม่: '+E.n+' เปิดที่'+DIS[G.hex[at].d].n+' → ย่านนั้นลูกค้าจะถูกแบ่ง ป้องกันด้วยฐานหรือชื่อเสียง')}
 function startTurn(G){
  {const m=me(G);G.apMax=3+((m&&m.mgr)||0)}G.ap=G.apMax;G.redrawn=false;G.disc.push(...G.hand);G.hand=[];draw(G,5);G.events=(G.newsNext||[]).splice(0);G.rain=0;
- if(G.turn>1&&G.turn%4===1){for(const s of G.shops)if(!s.lease)s.rentMult*=1.1;G.events.push('ปีที่ '+((G.turn-1)/4+1)+': ค่าเช่าขึ้น 10% (ยกเว้นร้านที่ทำสัญญาเช่ายาว)')}
- if(G.turn===5){const c=[...Array(N).keys()].filter(i=>!owner(G,i)&&i!==G.npc.inf).sort((a,b)=>hd(a,27)-hd(b,27))[0];const h=G.hex[c];h.pop+=40;h.per.push({tags:[0,6,4],n:20},{tags:[2,8],n:20});h.mall=true;G.events.push('ห้างใหม่เปิดกลางเมือง คนมาเดินเพิ่ม')}
- else if(G.turn===9||G.turn===19){G.costShock=.35;G.shockT=3;G.events.push('วัตถุดิบแพงขึ้น 35% นาน 3 ไตรมาส')}
+ if(G.turn>1&&G.turn%4===1){for(const s of G.shops)if(!s.lease)s.rentMult*=1.1;G.events.push('ปีที่ '+((G.turn-1)/4+1)+': ค่าเช่าขึ้น 10% → ถ้ากำไรบาง อย่าเปิดสาขาเพิ่ม หรือทำสัญญาเช่ายาวไว้')}
+ if(G.turn===5){const c=[...Array(N).keys()].filter(i=>!owner(G,i)&&i!==G.npc.inf).sort((a,b)=>hd(a,27)-hd(b,27))[0];const h=G.hex[c];h.pop+=40;h.per.push({tags:[0,6,4],n:20},{tags:[2,8],n:20});h.mall=true;G.events.push('ห้างใหม่เปิดกลางเมือง คนมาเดินเพิ่ม → ช่องกลางเมืองคุ้มกว่าเดิม รีบเปิดสาขาใกล้ห้าง')}
+ else if(G.turn===9||G.turn===19){G.costShock=.35;G.shockT=3;G.events.push('วัตถุดิบแพงขึ้น 35% นาน 3 ไตรมาส → ทำสัญญาไร่วัตถุดิบกับซัพพลายเออร์ช่วยได้')}
  else if(G.turn>1&&rnd(G)<.35){const e=pick(G,['health','viral','rain','strike','new']);
-  if(e==='health'){G.trend[5]*=1.3;G.events.push('เทรนด์รักสุขภาพมาแรง')}
-  if(e==='viral'){G.trend[6]*=1.25;G.events.push('คลิปรีวิวร้านฮิต สายไวรัลเพิ่ม')}
-  if(e==='new'){G.trend[8]*=1.3;G.events.push('คนตามหาร้านเปิดใหม่')}
-  if(e==='rain'){G.rain=.35;G.events.push('ฝนตกทั้งไตรมาส คนไม่อยากเดินไกล')}
-  if(e==='strike'&&G.costShock<.15){G.costShock=.15;G.shockT=2;G.events.push('ของส่งช้า วัตถุดิบ +15% นาน 2 ไตรมาส')}}
+  if(e==='health'){G.trend[5]*=1.3;G.events.push('เทรนด์รักสุขภาพมาแรง → กลุ่มรักสุขภาพซื้อเพิ่ม 30% ยกคุณภาพหรือเจาะแท็กนี้ตอนนี้ได้ผลดี')}
+  if(e==='viral'){G.trend[6]*=1.25;G.events.push('คลิปรีวิวร้านฮิต สายไวรัลเพิ่ม 25% → ใช้ครีเอเตอร์หรือเจาะแท็กสายไวรัล')}
+  if(e==='new'){G.trend[8]*=1.3;G.events.push('คนตามหาร้านเปิดใหม่ → สาขาใหม่หรือย้ายร้านจะได้ลูกค้าก้อนใหญ่')}
+  if(e==='rain'){G.rain=.35;G.events.push('ฝนตกทั้งไตรมาส คนไม่อยากเดินไกล → ร้านที่อยู่ใกล้ลูกค้าได้เปรียบ ส่งถึงบ้านช่วยได้')}
+  if(e==='strike'&&G.costShock<.15){G.costShock=.15;G.shockT=2;G.events.push('ของส่งช้า วัตถุดิบ +15% นาน 2 ไตรมาส → กันเงินสดไว้ อย่าลงทุนหนัก')}}
  maybeEntrant(G);
  for(const b of G.shops)if(!b.me&&b.alive)b.plan=botPlan(G,b);
  const alive=G.shops.filter(b=>!b.me&&b.alive&&b.plan.length);
@@ -705,7 +831,7 @@ function updateInfluence(G,notes){const alive=G.shops.filter(s=>s.alive),m=me(G)
    if(G.hold[i]!==best.id&&(G.holdT[i]>=2||best.inf[i]>=6)){const prev=G.hold[i];G.hold[i]=best.id;if(best.me)notes.push('ได้ฐานใหม่ที่'+DIS[G.hex[i].d].n);else if(prev===0)notes.push(best.name+' ยึดฐานที่'+DIS[G.hex[i].d].n)}}
   else{G.holdT[i]=0;G.holdBy[i]=null}
   const hId=G.hold[i];if(hId!=null){const h=G.shops.find(x=>x.id===hId);if(!h||!h.alive||h.share[i]<.35){G.hold[i]=null;if(h&&h.me)notes.push('เสียฐานที่'+DIS[G.hex[i].d].n)}}}}
-function forecast(G){const C=structuredClone(G),s=me(C);endTurn(C);return{...s.lastBreak,mix:s.mix.slice(),rev:s.lastRev,cost:s.lastCost,profit:s.lastProfit,cash:s.cash,cust:s.cust,demand:s.demand,cap:s.cap}}
+function forecast(G){const C=structuredClone(G),s=me(C);C.noLook=true;endTurn(C);return{...s.lastBreak,mix:s.mix.slice(),rev:s.lastRev,cost:s.lastCost,profit:s.lastProfit,cash:s.cash,cust:s.cust,demand:s.demand,cap:s.cap}}
 
 function endTurn(G){
  const s0=me(G),rep={turn:G.turn,events:G.events.slice(),notes:[],prev:s0.cust,prevCash:s0.cash};
@@ -727,12 +853,13 @@ function endTurn(G){
   s.promo=Math.max(0,s.promo-1);s.promoFree=0;s.ot=0;s.stockT=Math.max(0,(s.stockT||0)-1);s.deal=Math.max(0,s.deal-1);s.pshock=Math.max(0,s.pshock-1);s.boost=Math.max(0,s.boost-1);s.fresh=Math.max(0,s.fresh-1);
   s.cd.s1=Math.max(0,s.cd.s1-1);s.cd.s2=Math.max(0,s.cd.s2-1);
   s.streak=profit<0?s.streak+1:0;
-  s.cust=Math.round(s.served);s.hist.push({t:G.turn,c:s.cust,cash:Math.round(s.cash),rep:+s.rep.toFixed(2)});
+  s.cust=Math.round(s.served);s.hist.push({t:G.turn,c:s.cust,cash:Math.round(s.cash),rep:+s.rep.toFixed(2),p:Math.round(profit)});
   if(s.debt&&G.turn>=s.debt.due){if(s.cust<s.debt.target){s.cash-=75;if(s.me)rep.notes.push('ไม่ถึงเป้านักลงทุน คืนเงิน 75k')}else if(s.me)rep.notes.push('ถึงเป้านักลงทุนแล้ว');s.debt=null}
   if(!s.me&&s.streak>=3&&s.cash<0){s.alive=false;rep.notes.push(s.name+' ปิดกิจการแล้ว');(G.newsNext=G.newsNext||[]).push('ข่าวใหญ่: '+s.name+' ปิดกิจการ ลูกค้าของเขารอให้แย่ง')}}
  for(const x of G.sups||[])if(x.owner!=null){x.t--;const o=G.shops.find(y=>y.id===x.owner);if(x.t<=0||!o||!o.alive){if(o&&o.me)rep.notes.push('สัญญา'+SUPS[x.k].n+'หมดแล้ว');x.owner=null;x.t=0}}
  const done=G.pend.splice(0);for(const t of done)for(const j of (t<0?[...Array(N).keys()]:within(t,1))){G.hex[j].known=true;if(!G.explored.includes(j))G.explored.push(j)}
  if(done.length)rep.notes.push('ผลสำรวจมาแล้ว แตะช่องเพื่อดู');
+ {const u=unknownCount(G);if(u>0&&u<7){for(let j=0;j<N;j++){G.hex[j].known=true;if(!G.explored.includes(j))G.explored.push(j)}rep.notes.push('ข้อมูลเมืองเกือบครบ เปิดทั้งแผนที่ให้แล้ว')}}
  G.costShock=G.shockT>1?G.costShock:0;G.shockT=Math.max(0,G.shockT-1);G.spy=Math.max(0,G.spy-1);
  Object.assign(rep,{cust:s0.cust,cash:s0.cash,rev:s0.lastRev,cost:s0.lastCost,profit:s0.lastProfit,demand:s0.demand,cap:s0.cap,mix:s0.mix.slice(),streak:s0.streak});
  if(s0.streak>0&&s0.cash<0)rep.notes.push('เตือน: ขาดทุนติดกัน '+s0.streak+'/3 ไตรมาสตอนเงินติดลบ');
@@ -761,7 +888,7 @@ function verdict(G){const s=me(G),alive=G.shops.filter(x=>x.alive),buyers=alive.
 const $=id=>document.getElementById(id);
 const R=26,W=Math.sqrt(3)*R;
 let G=null;
-const UI={tut:false,tutStep:0,deep:false,coachStep:0,rival:null,sel:null,card:null,skill:null,mode:null,hid:[],handTurn:-1,uid:0,tick:0,coach:true,pick:'seaweed',num:{},deal:false};
+const UI={tut:true,tutStep:0,deep:false,coachStep:0,rival:null,sel:null,card:null,skill:null,mode:null,hid:[],handTurn:-1,uid:0,tick:0,coach:true,pick:'seaweed',num:{},deal:false,seen:{}};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=x=>Math.round(x).toLocaleString('th-TH');
 const money=x=>(Math.round(x)<0?'-':'')+'฿'+fmt(Math.abs(x))+'k';
@@ -781,6 +908,52 @@ const DEFS=`<defs>
 <symbol id="inv" viewBox="-20 -20 40 40"><circle r="17" fill="#fff" stroke="#1d1b22" stroke-width="2"/><circle r="11" fill="#ffd34d" stroke="#1d1b22" stroke-width="1.5"/><text y="5" text-anchor="middle" font-size="14" font-family="Mitr" fill="#1d1b22">฿</text></symbol>
 <pattern id="cloud" width="22" height="14" patternUnits="userSpaceOnUse"><rect width="22" height="14" fill="#26232d"/><circle cx="6" cy="8" r="5" fill="#2c2934"/><circle cx="14" cy="6" r="6" fill="#2c2934"/></pattern>
 </defs>`;
+// sound, theme, count-up numbers, profit charts
+/* ---------- sound: tiny synth, no audio files ---------- */
+const FX={ctx:null,on:true,theme:'dark'};
+try{FX.on=localStorage.getItem('tnm.snd')!=='0';FX.theme=localStorage.getItem('tnm.theme')||'dark'}catch(e){}
+function applyTheme(){document.documentElement.dataset.theme=FX.theme;document.documentElement.style.colorScheme=FX.theme;
+ document.querySelectorAll('[data-a=thm]').forEach(b=>{b.textContent=FX.theme==='dark'?'ธีมขาว':'ธีมดำ';b.setAttribute('aria-label','สลับเป็นธีม'+(FX.theme==='dark'?'ขาว':'ดำ'))});
+ document.querySelectorAll('[data-a=snd]').forEach(m=>{m.textContent=FX.on?'เสียง เปิด':'เสียง ปิด';m.setAttribute('aria-pressed',FX.on)})}
+function setTheme(t){FX.theme=t;try{localStorage.setItem('tnm.theme',t)}catch(e){}applyTheme()}
+function setSound(on){FX.on=on;try{localStorage.setItem('tnm.snd',on?'1':'0')}catch(e){}applyTheme();if(on)sfx('tap')}
+function audio(){if(FX.ctx)return FX.ctx;try{FX.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}return FX.ctx}
+function tone(f,d,o={}){const c=audio();if(!c||!FX.on)return;if(c.state==='suspended')c.resume();
+ const t=c.currentTime+(o.at||0),g=c.createGain(),os=c.createOscillator();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);
+ const v=o.v||.12;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+d);os.connect(g).connect(c.destination);os.start(t);os.stop(t+d+.03)}
+const SFX={
+ tap:()=>tone(620,.05,{v:.06}),
+ play:()=>{tone(392,.09,{type:'triangle'});tone(588,.14,{type:'triangle',at:.07})},
+ flip:()=>{tone(300,.07,{type:'square',v:.04});tone(420,.07,{type:'square',v:.04,at:.06});tone(560,.07,{type:'square',v:.04,at:.12})},
+ end:()=>tone(240,.28,{type:'sine',to:420,v:.14}),
+ coin:()=>[880,1175,1568,2093].forEach((f,i)=>tone(f,.16,{type:'triangle',at:i*.07,v:.1})),
+ loss:()=>{tone(330,.35,{type:'sawtooth',to:150,v:.07});tone(220,.4,{type:'sine',to:110,at:.1,v:.1})},
+ reward:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,{type:'triangle',at:i*.09,v:.11})),
+ warn:()=>{tone(180,.12,{type:'square',v:.05});tone(150,.16,{type:'square',v:.05,at:.1})},
+ win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.28,{type:'triangle',at:i*.13,v:.12})),
+ lose:()=>[392,330,262,196].forEach((f,i)=>tone(f,.4,{type:'sine',at:i*.22,v:.12})),
+ next:()=>tone(700,.08,{type:'triangle',v:.07}),
+ sup:()=>{tone(260,.1,{type:'triangle'});tone(390,.1,{type:'triangle',at:.08});tone(520,.18,{type:'triangle',at:.16})}};
+function sfx(n){try{(SFX[n]||SFX.tap)()}catch(e){}}
+function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+document.addEventListener('pointerdown',()=>{if(FX.on)audio()},{once:true});
+
+/* ---------- numbers that count up ---------- */
+function countUp(el,from,to,f,d=900){if(!el)return;if(RM){el.textContent=f(to);return}const t0=performance.now();
+ const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=f(from+(to-from)*e);if(k<1&&el.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+/* ---------- charts after each quarter: profit bars + cash line ---------- */
+function profitChart(hist){if(!hist||hist.length<1)return'';
+ const W=340,H=96,pad=6,n=Math.max(hist.length,6),bw=(W-pad*2)/n,ps=hist.map(x=>x.p||0),mx=Math.max(10,...ps.map(Math.abs)),mid=H/2;
+ let b='';hist.forEach((x,i)=>{const p=x.p||0,h=Math.max(1.5,Math.abs(p)/mx*(H/2-8)),last=i===hist.length-1,y=p>=0?mid-h:mid;
+  b+=`<rect x="${(pad+i*bw+bw*.16).toFixed(1)}" y="${y.toFixed(1)}" width="${(bw*.68).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${p>=0?'var(--good)':'var(--warn)'}" opacity="${last?1:.55}"/>`;
+  if(last)b+=`<text x="${(pad+i*bw+bw/2).toFixed(1)}" y="${(p>=0?y-4:y+h+11).toFixed(1)}" text-anchor="middle" class="ch-t">${p>=0?'+':''}${fmt(p)}k</text>`});
+ return`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="กำไรแต่ละไตรมาส"><line x1="${pad}" x2="${W-pad}" y1="${mid}" y2="${mid}" stroke="var(--line2)"/>${b}</svg>`}
+function cashChart(hist){if(!hist||hist.length<2)return'';
+ const W=340,H=70,pad=8,n=Math.max(hist.length,6),cs=hist.map(x=>x.cash),lo=Math.min(0,...cs),hi=Math.max(10,...cs),X=i=>pad+i*(W-pad*2)/(n-1),Y=v=>H-8-(v-lo)/(hi-lo)*(H-18);
+ const pts=cs.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' '),last=cs.length-1;
+ return`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="เงินสดแต่ละไตรมาส">${lo<0?`<line x1="${pad}" x2="${W-pad}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--warn)" stroke-dasharray="3 3" opacity=".7"/>`:''}<polyline points="${pts}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(last).toFixed(1)}" cy="${Y(cs[last]).toFixed(1)}" r="4" fill="var(--acc)"/></svg>`}
+applyTheme();
 // brand picker
 /* ---------- title screen ---------- */
 function renderTitle(){
@@ -825,7 +998,7 @@ function renderMap(){
  // suppliers are landmarks: always visible, ring shows who holds the contract
  for(const x of G.sups||[]){const[cx,cy]=center(x.i),o=x.owner!=null?G.shops.find(z=>z.id===x.owner):null,S=SUPS[x.k];
   h+=`<g pointer-events="none"><circle cx="${cx}" cy="${cy-2}" r="15" fill="#1d1b22" stroke="${o?o.color:'#9d96a8'}" stroke-width="${o?3.5:1.5}" ${o?'':'stroke-dasharray="3 3"'}/><circle cx="${cx}" cy="${cy-2}" r="9" fill="${S.c}"/><text x="${cx}" y="${cy+1}" text-anchor="middle" class="suplab">${{cheap:'ไร่',quality:'โรง',fast:'คลัง'}[x.k]}</text>`;
-  h+=o?`<rect x="${cx-16}" y="${cy+12}" width="32" height="12" rx="6" fill="${o.color}"/><text x="${cx}" y="${cy+21}" text-anchor="middle" class="supown">${o.me?'เรา':'คู่แข่ง'} ${x.t}</text>`:`<rect x="${cx-13}" y="${cy+12}" width="26" height="12" rx="6" fill="#302c38"/><text x="${cx}" y="${cy+21}" text-anchor="middle" class="supfree">ว่าง</text>`;
+  h+=o?`<rect x="${cx-16}" y="${cy+12}" width="32" height="12" rx="6" fill="${o.color}"/><text x="${cx}" y="${cy+21}" text-anchor="middle" class="supown">${o.me?'เรา':'คู่แข่ง'} ${x.t}</text>`:`<rect x="${cx-22}" y="${cy+12}" width="44" height="12" rx="6" fill="${can.has(x.i)?'#f0c06a':'#302c38'}"/><text x="${cx}" y="${cy+21}" text-anchor="middle" class="supfree" ${can.has(x.i)?'style="fill:#2a2210"':''}>ว่าง ${s?Math.round(supChance(G,s,x.i)*100)+'%':''}</text>`;
   h+='</g>'}
  // strongholds
  if(G.hold)for(let i=0;i<N;i++){const hid=G.hold[i];if(hid==null)continue;const o=G.shops.find(z=>z.id===hid);if(!o||(!G.over&&!vis.has(i)&&!o.me))continue;const[x,y]=center(i);
@@ -852,18 +1025,18 @@ function runway(s,fc){const p=fc?fc.profit:s.lastProfit||0;
  const n=Math.max(1,Math.ceil(s.cash/-p));return{lab:'เงินพอใช้',v:'อีก ~'+n+'<small> ไตรมาส</small>',bad:n<=2,segs:n<=1?3:n<=2?2:n<=4?1:0}}
 function renderHUD(){
  const s=me(G);$('hud').hidden=!s;$('news').hidden=!s;$('rivals').hidden=!s;if(!s)return;
- $('bname').textContent=s.name;$('paschip').textContent='Passive: '+BRANDS[s.brand].pas.n;$('bdot').style.background=s.color;
+ $('bname').textContent=s.name;$('paschip').textContent='Passive: '+BRANDS[s.brand].pas.n;$('bdot').style.background=s.color;$('mybtn').style.setProperty('--bc',s.color);
  const tq=Math.min(G.turn,MAXT);$('qlab').textContent=G.over?'จบเกม':`ไตรมาส ${tq} จาก ${MAXT}`;
  $('qtrack').innerHTML=[...Array(MAXT)].map((_,k)=>`<i class="${G.over||k<tq-1?'done':k===tq-1?'now':''}"></i>`).join('');
  const cap=capOf(G,s),load=cap?(UI.fc?UI.fc.demand:s.demand)/cap:0;
  tween('vCash',s.cash,money);$('tCash').classList.toggle('bad',s.cash<0);
  const fc=UI.fc;tween('vCust',fc?fc.cust:s.demand,fmt);$('vCap').textContent=' / '+fmt(cap);
  if(fc){const p=$('vProf');p.textContent=(fc.profit>=0?'+':'')+money(fc.profit)+' ไตรมาสนี้';p.style.color=fc.profit<0?'var(--warn)':'var(--good)'}
- $('vLoad').style.width=Math.min(100,load*100)+'%';$('vLoad').style.background=load>1?'var(--warn)':'var(--ink)';$('tLoad').classList.toggle('bad',load>1);
- $('vRep').textContent=s.rep.toFixed(1)+' ดาว';
+ $('vLoad').style.width=Math.min(100,load*100)+'%';{const ov=fc?fc.demand-cap:s.demand-cap;$('vOver').textContent=ov>0?'ล้น '+fmt(ov)+' คน ชื่อเสียงจะตก':''}$('vLoad').style.background=load>1?'var(--warn)':'var(--ink)';$('tLoad').classList.toggle('bad',load>1);
+ $('vRep').textContent=s.rep.toFixed(1)+' ดาว';{const q=qOf(G,s),qm=supOf(G,s,'quality')?5:4;$('vQual').innerHTML='คุณภาพ '+'<i class="qd on"></i>'.repeat(q)+'<i class="qd"></i>'.repeat(Math.max(0,qm-q))}
  const rw=runway(s,fc);$('tStreak').querySelector('span').textContent=rw.lab;$('vStreak').innerHTML=rw.v;$('tStreak').classList.toggle('bad',rw.bad);
  [...$('vSegs').children].forEach((el,k)=>el.classList.toggle('on',k<rw.segs));
- $('rivals').innerHTML=G.shops.filter(x=>!x.me).map(x=>`<button class="rv${x.alive?'':' dead'}" data-rv="${x.id}" style="--c:${x.color}"><i></i><b>${esc(x.name)}</b>${x.rep.toFixed(1)} ดาว</button>`).join('');
+ $('rivals').innerHTML=G.shops.filter(x=>!x.me).map(x=>`<button class="rv${x.alive?'':' dead'}" data-rv="${x.id}" style="--c:${x.color}"><i></i><b>${esc(x.name)}</b>${x.rep.toFixed(1)} ดาว<span class="rv-n">${x.alive?(G.spy>0?money(x.cash):'เงิน ?'):'ปิดแล้ว'}</span></button>`).join('');
  const r=G.rumor;let n=G.over?'':G.events.map(e=>`<div class="ev">${esc(e)}</div>`).join('');
  if(r&&!G.over)n+=`<div class="ru">ข่าวลือ: ${esc(r.name)} เตรียม${esc(CARDS[r.k].n)} ${r.checked?(r.real?'(เช็กแล้ว: จริง)':'(เช็กแล้ว: ไม่จริง)'):'(ยังไม่ยืนยัน)'}</div>`;
  $('news').innerHTML=n;
@@ -873,9 +1046,10 @@ function renderHUD(){
 function renderCtrl(){
  const s=me(G),dock=$('dock');const on=G.phase==='play';dock.classList.toggle('hide',!on);
  if(!on)return;
+ $('rdwrap').innerHTML=G.over?'':`<button class="rdbtn" id="redraw" ${G.redrawn||s.cash<3||UI.offerPending?'disabled':''} aria-label="ทิ้งทั้งมือแล้วจั่วใหม่ 3k">${G.redrawn?'จั่วใหม่แล้ว':'↻ จั่วใหม่ ฿3k'}</button>`;
  if(G.over){$('ctrl').innerHTML=`<span class="gap"></span><button class="ghost" style="color:#fff;border-color:#fff" id="final2">ดูผลทั้งเกม</button><button class="sun" id="again2">เล่นอีกครั้ง</button>`;return}
  const B=BRANDS[s.brand];
- const sk=k=>{const S=B[k],cd=s.cd[k];return`<button class="sk${cd?' cool':' ready'}${UI.skill===k||(UI.armSk&&UI.armSk.k===k)?' on':''}" data-sk="${k}" style="--bc:${B.c}" aria-label="สกิล ${esc(S.n)} ${cd?'อีก '+cd+' ไตรมาส':'พร้อมใช้'}"><span class="sk-img"></span><span class="sk-t">${esc(S.n)}</span>${cd?`<span class="cd">${cd}</span>`:''}</button>`};
+ const sk=k=>{const S=B[k],cd=s.cd[k];return`<button class="sk${cd?' cool':' ready'}${UI.skill===k||(UI.armSk&&UI.armSk.k===k)?' on':''}" data-sk="${k}" style="--bc:${B.c}" aria-label="สกิล ${esc(S.n)} ${cd?'อีก '+cd+' ไตรมาส':'พร้อมใช้'}"><span class="sk-img"></span><span class="sk-t">${esc(S.n)}${cd?'':'<em class="sk-r">สกิล พร้อมใช้</em>'}</span>${cd?`<span class="cd">${cd}</span>`:''}</button>`};
  $('ctrl').innerHTML=`${sk('s1')}${sk('s2')}<span class="gap"></span>
   <button class="deckbtn" id="deck" aria-label="ดูเด็ค เหลือ ${G.deck.length} ใบ">เด็ค ${G.deck.length}</button><span class="pips" aria-label="กำลังทีมเหลือ ${G.ap} จาก ${G.apMax||3}">${[...Array(G.apMax||3).keys()].map(k=>`<i class="${k<G.ap?'':'used'}"></i>`).join('')}</span>
   ${UI.offerPending?'<button class="sun" id="reopen">เลือกการ์ดรางวัล</button>':'<button class="sun" id="end">จบไตรมาส</button>'}`;
@@ -922,12 +1096,13 @@ function renderInsp(){
   else if(UI.mode==='rival'){const x=G.shops.find(y=>y.id===UI.rival);h=`<div class="rcard" style="--c:${x.color};margin-top:0"><h4 style="color:${x.color}">${esc(x.name)}</h4><p>${esc(x.desc)}</p>${rivalStats(x)}</div>`}
   else if(UI.mode==='card'){const k=G.hand[UI.card],C=CARDS[k],cat=CAT[C.cat],why=canPlay(G,s,k,G.ap);
    const lab=C.tg==='tag'?'เลือกแท็ก':C.tg?'เลือกช่องบนแผนที่':'ใช้การ์ด';
-   h=`<div class="i-head"><div><h3>${esc(C.n)}</h3><span class="i-tag" style="background:${cat.c}">${cat.n}</span></div><div class="i-cost">${apPips(C.ap)}${C.cost?money(C.cost):'ฟรี'}</div></div>
-   ${seg2()}<p class="i-body">${esc(UI.deep?DEEP[k]:C.d)}</p><p class="lore">${esc(C.why)}</p>${why?`<p class="i-why">${esc(why)}</p>`:''}
+   h=`<div class="i-head"><div><h3>${esc(C.n)}</h3><span class="i-tag" style="background:${cat.c}">${cat.n}</span></div><div class="i-cost big"><span class="chip">${apPips(C.ap)} ${C.ap} แต้ม</span><span class="chip">${C.cost?money(C.cost):'ฟรี'}</span></div></div>
+   ${seg2()}<p class="i-body">${esc(UI.deep?DEEP[k]:C.d)}</p>${C.tg==='sup'?supChances():''}<p class="lore">${esc(C.why)}</p>${why?`<p class="i-why">${esc(why)}</p>`:''}
    <div class="i-act"><button class="go" data-a="use" ${why?'disabled':''}>${lab}</button></div>`}
   else if(UI.mode==='confirm'){const t=UI.pendT,sp=t!=null?(G.sups||[]).find(x=>x.i===t):null,where=t==null?'':sp?' กับ'+SUPS[sp.k].n+' ('+SUPS[sp.k].d+')':' ที่'+DIS[G.hex[t].d].n;
    if(UI.card!==null){const C=CARDS[G.hand[UI.card]],pv=t!=null?preview(UI.card,t):null;h=`<div class="i-head"><h3>ใช้${esc(C.n)}${where}?</h3></div><p class="cf-sub">${C.ap} แต้มกำลังทีม${C.cost?', '+money(C.cost):''}</p>${pv?`<p class="cf-pv">ไตรมาสนี้คาดว่า ลูกค้า <b class="${pv.cust<0?'neg':'pos'}">${pv.cust>=0?'+':''}${fmt(pv.cust)}</b> คน กำไร <b class="${pv.profit<0?'neg':'pos'}">${pv.profit>=0?'+':''}${money(pv.profit)}</b></p>`:''}`}
    else{const S=BRANDS[s.brand][UI.skill];h=`<div class="i-head"><h3>ใช้สกิล${esc(S.n)}${where}?</h3></div><p class="cf-sub">ไม่ใช้กำลังทีม คูลดาวน์ ${S.cd} ไตรมาส</p>`}
+   if(sp)h+=`<p class="cf-ch">โอกาสที่เขายอมเซ็นสัญญา <b>${Math.round(supChance(G,s,t)*100)}%</b> ยิ่งส่วนแบ่งตลาดสูงและร้านอยู่ใกล้ ยิ่งสำเร็จง่าย ถ้าไม่สำเร็จการ์ดจะถูกใช้ไปเปล่า</p>`;
    h+=`<div class="cf-row"><span class="hint">แตะช่องอื่นเพื่อเปลี่ยน</span><span class="cf-btns">${t!=null?'<button class="ghost" data-a="repick">เลือกใหม่</button>':''}<button class="go" data-a="confirm">ยืนยัน</button></span></div>`}
   else if(UI.mode==='tag'){const{counts,total}=myMix(),mx=Math.max(1,...counts);const order=TAGS.map((g,k)=>k).sort((a,b)=>counts[b]-counts[a]);
    h=`<h3>เลือกแท็กที่จะเจาะ</h3><p style="font-size:13px;color:var(--mute)">คนที่มีแท็กนี้จะสนใจร้านเรามากขึ้น 3 ไตรมาส ตัวเลขคือจำนวนลูกค้าเราที่มีแท็กนั้น (คาดไตรมาสนี้ ${fmt(total)} คน) เรียงจากมากไปน้อย</p><div class="tags">`+order.map(k=>{const g=TAGS[k];return`<button data-tag="${k}" class="tagb"><span class="tg-top"><span style="color:${g.c}">${g.n}</span><span class="tg-n">${fmt(counts[k])} คน</span></span><span class="mtrack"><em style="width:${counts[k]/mx*100}%;background:${g.c}"></em></span></button>`}).join('')+`</div>`}
@@ -938,7 +1113,7 @@ function renderInsp(){
   else if(UI.mode==='hex')h=hexInfo(UI.sel);
  }
  if(h&&UI.mode!=='hex')h='<button class="hx-x" data-a="close" aria-label="ปิด">×</button>'+h;
- if(h)box.innerHTML=h;box.classList.toggle('hide',!h);box.classList.toggle('hx-mode',UI.mode==='hex');
+ if(h)box.innerHTML=h;box.classList.toggle('hide',!h);box.classList.toggle('hx-mode',UI.mode==='hex');const cm=UI.mode==='card'||(UI.mode==='skill');box.classList.toggle('card-mode',cm);box.style.setProperty('--cc',UI.mode==='card'&&G.hand[UI.card]?CAT[CARDS[G.hand[UI.card]].cat].c:UI.mode==='skill'?BRANDS[s.brand].c:'');
 }
 function myMix(){const s=me(G),fc=UI.fc;const mix=fc&&fc.mix?fc.mix:s.mix,dem=fc?fc.demand:s.demand,served=fc?fc.cust:Math.min(s.demand,capOf(G,s));const r=dem>0?served/dem:0;return{counts:mix.map(v=>v*r),total:served}}
 function mixBars(rows,max){return'<div class="bars">'+rows.map(([g,v])=>`<div class="brow"><span style="color:${g.c}">${g.n}</span><span class="mtrack"><em style="width:${max?v/max*100:0}%;background:${g.c}"></em></span><span class="n">${fmt(v)}</span></div>`).join('')+'</div>'}
@@ -979,14 +1154,16 @@ function ticker(){const a=tipsList(),el=$('tickt'),t=a[UI.tick%a.length];UI.tick
 setInterval(ticker,7000);
 
 let toastT=0;
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2800)}
+function toast(m,ms=2800){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms);if(/ไม่ได้|ไม่พอ|ก่อน แล้ว|ก่อนแล้ว|ใช้ได้อีก/.test(m))sfx('warn')}
 
+function supChances(){const s=me(G),f=(G.sups||[]).filter(x=>x.owner==null);if(!f.length)return'<p class="cf-ch">ตอนนี้ไม่มีซัพพลายเออร์ว่าง</p>';
+ return'<p class="cf-ch">โอกาสที่เขายอมเซ็นสัญญา: '+f.map(x=>`<b>${SUPS[x.k].n} ${Math.round(supChance(G,s,x.i)*100)}%</b>`).join(' · ')+'</p>'}
 // render loop, sheets, using cards and skills
 function fitMap(){const svg=$('map'),d=$('dock');const dh=G.phase==='play'?d.offsetHeight:0;document.documentElement.style.setProperty('--dockh',dh+'px');
  const top=svg.getBoundingClientRect().top+scrollY,bn=$('banner'),bh=bn.classList.contains('hide')?0:bn.offsetHeight+8;const avail=innerHeight-top-dh-bh-22;svg.style.maxHeight=Math.max(240,avail)+'px'}
 function render(){renderTitle();renderTut();if(G.phase==='play'&&!G.over){try{UI.fc=forecast(G)}catch(e){UI.fc=null}}else UI.fc=null;if(G.phase!=='brand'){renderMap();renderHUD();renderCtrl();renderHand();renderInsp();renderBanner();fitMap()}snap()}
-function sheet(html){UI.sheetKind=null;$('veil').innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-modal="true"><button class="sh-x" data-a="sheetx" aria-label="ปิด">×</button>${html}</div></div>`}
-function closeSheet(){$('veil').innerHTML=''}
+function sheet(html){UI.sheetKind=null;document.body.classList.toggle('tut-sheet',!!tutStep()&&!$('tut').hidden);$('veil').innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-modal="true"><button class="sh-x" data-a="sheetx" aria-label="ปิด">×</button>${html}</div></div>`}
+function closeSheet(){$('veil').innerHTML='';document.body.classList.remove('tut-sheet');tutEvent('sheetclosed');if(UI.tut)renderTut()}
 function clearSel(){UI.mode=null;UI.card=null;UI.skill=null;UI.pendT=null;UI.armed=null;UI.armSk=null}
 function preview(ix,t){try{const C0=structuredClone(G),s=me(C0),k=C0.hand[ix],C=CARDS[k];if(C.tg==='sup')return null;play(C0,s,k,t);C0.ap-=C.ap;C0.hand.splice(ix,1);const a=forecast(C0),b=UI.fc;if(!b)return null;return{cust:a.cust-b.cust,profit:a.profit-b.profit}}catch(e){return null}}
 function throwCard(ix,hex){if(UI.offerPending){toast('เลือกการ์ดรางวัลก่อน แล้วค่อยเล่นไตรมาสใหม่');renderHand();return}const s=me(G),k=G.hand[ix],C=CARDS[k],why=canPlay(G,s,k,G.ap);
@@ -1019,23 +1196,26 @@ function startSkill(k){const s=me(G),B=BRANDS[s.brand];if(UI.offerPending&&k!=='
  const S=B[k];if(s.cd[k]){toast(S.n+' ใช้ได้อีก '+s.cd[k]+' ไตรมาส');return}
  if(UI.skill===k&&UI.mode==='target'){clearSel();render();return}
  clearSel();if(S.tg){UI.skill=k;UI.mode='target';render();return}
- const r=useSkill(G,k);render();toast(r||S.n)}
+ const r=useSkill(G,k);sfx('sup');render();toast(r||S.n);setTimeout(()=>tutEvent('skill'))}
 function openDetail(t){if(G.phase!=='play'||G.over)return;
  if(t.dataset.ix!==undefined){clearSel();UI.card=+t.dataset.ix;UI.mode='card'}else if(t.dataset.sk){clearSel();UI.skill=t.dataset.sk;UI.mode='skill'}render()}
-function playCard(ix,t){const s=me(G),k=G.hand[ix],C=CARDS[k];if(!C){clearSel();render();return}if(C.tg&&C.tg!=='tag'&&!targets(G,s,C.tg).includes(t)){toast('ช่องนี้ใช้ไม่ได้');return}const r=play(G,s,k,t);G.ap-=C.ap;discardPlayed(G,k);flyOut(ix);setTimeout(()=>{tutEvent('played');if(k==='survey')tutEvent('survey')});G.hand.splice(ix,1);clearSel();render();toast(r||C.n+' ใช้แล้ว')}
+function playCard(ix,t){const s=me(G),k=G.hand[ix],C=CARDS[k];if(!C){clearSel();render();return}if(C.tg&&C.tg!=='tag'&&!targets(G,s,C.tg).includes(t)){toast('ช่องนี้ใช้ไม่ได้');return}const r=play(G,s,k,t);sfx(k==='supplier'?'sup':'play');buzz(12);G.ap-=C.ap;discardPlayed(G,k);flyOut(ix);setTimeout(()=>{tutEvent('played');if(k==='survey')tutEvent('survey')});G.hand.splice(ix,1);clearSel();render();if(!UI.seen[k]){UI.seen[k]=1;toast((r?r+' · ':'')+C.n+': '+C.d,6500)}else toast(r||C.n+' ใช้แล้ว')}
 
 // quarter report, our shop, district, deck, final screens
 function report(rp){UI.report=rp;UI.offerPending=!!(rp.offer&&!G.over);showReport()}
 function showReport(){const rp=UI.report;if(!rp)return;
  const s=me(G),d=rp.cust-rp.prev;if(!rp.shown){rp.shown=1;UI.float={t:(d>=0?'+':'')+fmt(d)+' คน',up:d>=0};renderMap()}
  const pc=rp.profit<0?'neg':'pos';
- let h=`<h2>สรุปไตรมาส ${rp.turn}</h2><div class="big3"><div><span>ลูกค้า</span><b>${fmt(rp.cust)}</b><small class="${d<0?'neg':'pos'}">${d>=0?'+':''}${fmt(d)} คน</small></div><div><span>กำไร</span><b class="${pc}">${money(rp.profit)}</b><small>รายได้ ${money(rp.rev)}</small></div><div><span>เงินสด</span><b>${money(rp.cash)}</b><small>ต้นทุน ${money(rp.cost)}</small></div></div>`;
+ let h=`<h2>สรุปไตรมาส ${rp.turn}</h2><div class="big3"><div><span>ลูกค้า</span><b data-from="${rp.prev}" data-to="${rp.cust}" data-f="n">${fmt(rp.cust)}</b><small class="${d<0?'neg':'pos'}">${d>=0?'+':''}${fmt(d)} คน</small></div><div><span>กำไร</span><b class="${pc}" data-from="0" data-to="${rp.profit}" data-f="m">${money(rp.profit)}</b><small>รายได้ ${money(rp.rev)}</small></div><div><span>เงินสด</span><b data-from="${rp.prevCash}" data-to="${rp.cash}" data-f="m">${money(rp.cash)}</b><small>ต้นทุน ${money(rp.cost)}</small></div></div><h3>กำไรแต่ละไตรมาส</h3>${profitChart(s.hist)}`;
  const notes=[`อยากมา ${fmt(rp.demand)} คน รับได้ ${fmt(rp.cap)}`,...(rp.rumor?[rp.rumor]:[]),...rp.notes];
  if(s.brand==='seaweed')h+='<h3>อ่านยอดขาย: แท็กของลูกค้าเรา</h3>'+tagChips(rp.mix,Math.max(1,rp.demand));
  h+='<ul class="notes">'+notes.map(n=>`<li title="${esc(n)}">${esc(n)}</li>`).join('')+'</ul>';
- if(G.over){h+=`<div class="row"><button class="go" id="final">ดูผลทั้งเกม</button></div>`;sheet(h);return}
+ if(G.over){h+=`<div class="row"><button class="go" id="final">ดูผลทั้งเกม</button></div>`;sheet(h);animReport(rp);return}
  h+=`<h3>เลือกการ์ดใหม่ 1 ใบ ขึ้นมือทันที</h3><div class="rep-min"><button class="ghost" data-a="minrep">ย่อไว้ก่อน ไปดูแผนที่</button></div><div class="offer">`+rp.offer.map(k=>`<button class="card" data-o="${k}" style="--cc:${CAT[CARDS[k].cat].c}">${cardFace(k)}</button>`).join('')+`</div><p id="odesc" style="min-height:44px;font-size:14px;color:var(--mute)">แตะการ์ดเพื่อดูรายละเอียด แล้วกดเลือก</p><div class="row"><button class="ghost" id="cutcard">คัดการ์ดออกแทน</button><button class="ghost" id="skip">ไม่เอา</button><button class="go" id="takeo" disabled>เลือกการ์ดนี้</button></div>`;
- sheet(h);UI.sheetKind='report'}
+ sheet(h);UI.sheetKind='report';animReport(rp)}
+function animReport(rp){if(rp.anim)return;rp.anim=1;
+ document.querySelectorAll('.big3 b[data-to]').forEach((el,i)=>{const f=el.dataset.f==='m'?money:fmt;setTimeout(()=>countUp(el,+el.dataset.from,+el.dataset.to,f,900),120+i*140)});
+ if(rp.profit>=0){sfx('coin');buzz(18)}else{sfx('loss');buzz([30,40,30])}}
 
 function mySheet(){const s=me(G),fc=UI.fc||{},alive=G.shops.filter(x=>x.alive);
  const buyers=alive.reduce((a,b)=>a+(b.cust||b.demand),0)||1,share=(s.cust||s.demand)/buyers,rank=alive.slice().sort((a,b)=>b.cash-a.cash).indexOf(s)+1;
@@ -1050,8 +1230,9 @@ function mySheet(){const s=me(G),fc=UI.fc||{},alive=G.shops.filter(x=>x.alive);
  h+=`<h3>ที่ตั้งและพันธมิตร</h3><div class="kv">${s.branches.map((b,k)=>row('สาขา '+(k+1),DIS[G.hex[b].d].n)).join('')}${row('ฐานของเรา',holds+' ช่อง')}${row('ซัพพลายเออร์',sups.length?sups.map(x=>SUPS[x.k].n+' อีก '+x.t+' ไตรมาส').join(', '):'ยังไม่มี')}</div>`;
  if(fc.rev!==undefined)h+=`<h3>เงินไตรมาสนี้ ถ้าจบไตรมาสตอนนี้</h3><div class="kv">${row('รายได้ ('+fmt(fc.cust)+' คน)',money(fc.rev))}${row('ค่าวัตถุดิบ','-'+money(fc.mat))}${row('ค่าดำเนินการ','-'+money(fc.ops))}${row('ค่าเช่า','-'+money(fc.rent))}${fc.wage?row('ค่าจ้าง','-'+money(fc.wage)):''}${fc.app?row('ค่าแอปเดลิเวอรี','-'+money(fc.app)):''}${fc.interest?row('ดอกเบี้ยเงินติดลบ','-'+money(fc.interest)):''}
   <div class="tot"><span>กำไรที่คาด</span><b class="${fc.profit<0?'neg':'pos'}">${money(fc.profit)}</b></div>${row('เงินสดหลังจบไตรมาส',money(fc.cash))}</div><p style="font-size:12px;color:var(--mute)">คาดจากการ์ดที่เล่นแล้วและแผนของคู่แข่ง ตัวเลขจริงอาจต่างจากข่าวและเหตุการณ์</p>`;
+ h+=`<h3>กำไรแต่ละไตรมาส</h3>${profitChart(s.hist)}<h3>เงินสด</h3>${cashChart(s.hist)}`;
  if(s.debt)h+=`<h3>หนี้</h3><div class="kv">${row('เงื่อนไขนักลงทุน','ลูกค้า '+s.debt.target+' คน ภายในไตรมาส '+s.debt.due)}${row('ถ้าไม่ถึง','จ่ายคืน ฿75k')}</div>`;
- h+=`<div class="row"><button id="pointme">ชี้ร้านเราบนแผนที่</button><button class="go" data-a="closesheet">ปิด</button></div>`;
+ h+=`<div class="row"><button class="ghost" id="share">ส่งผลการเล่น</button><button id="pointme">ชี้ร้านเราบนแผนที่</button><button class="go" data-a="closesheet">ปิด</button></div>`;
  sheet(h)}
 
 const DIS_D={uni:'นักศึกษาเยอะ งบน้อย ชอบของใหม่และของไวรัล',office:'คนทำงานรีบ แคร์ระยะทาง ยอมจ่ายเพื่อของดี',mall:'คนหลากหลาย ครอบครัวเยอะ สายไวรัลและพรีเมียมแวะเวียน',market:'ครอบครัวและคนประหยัด ชอบล่าโปร ขาประจำเหนียว',village:'ครอบครัวเป็นหลัก ขาประจำสูง ไม่ค่อยเปลี่ยนร้าน'};
@@ -1069,38 +1250,104 @@ function deckSheet(){const s=me(G),cnt=a=>{const m={};for(const k of a)m[k]=(m[k
  h+=`<div class="row"><button class="go" id="redraw" ${G.redrawn||s.cash<3||UI.offerPending?'disabled':''}>${G.redrawn?'จั่วใหม่แล้วไตรมาสนี้':'ทิ้งทั้งมือแล้วจั่วใหม่ ฿3k'}</button></div><p style="font-size:12px;color:var(--mute);text-align:right">จั่วใหม่ได้ไตรมาสละครั้ง</p>`;
  sheet(h)}
 
-function final(){const s=me(G),v=verdict(G);
+function final(){const s=me(G),v=verdict(G);sfx(G.over&&G.over.why==='loss'?'lose':'win');
  const tot=Array(10).fill(0);for(const H of G.hex){const t=tagShare(H);for(let k=0;k<10;k++)tot[k]+=t[k]*G.trend[k]}
  let h=`<h2>${esc(v.titles[0][0])}</h2><p>${esc(v.titles[0][1])}</p>`+v.titles.slice(1).map(t=>`<p><b>${esc(t[0])}</b> ${esc(t[1])}</p>`).join('');
  const mx=Math.max(...tot,1),mu=Math.max(...s.mix,1);
- h+=`<h3>เฉลยตลาด: ใครอยู่ในเมืองนี้</h3><div class="legend"><span class="city">ทั้งเมือง</span><span class="us">ลูกค้าเรา</span></div><p style="font-size:12px;color:var(--mute);margin:-4px 0 10px">ดูว่าลูกค้าเราหน้าตาต่างจากคนทั้งเมืองตรงไหน ตัวเลขขวาคือจำนวนลูกค้าเรา</p><div class="bars">`+
+ h+=`<h3>กำไรแต่ละไตรมาส</h3>${profitChart(s.hist)}<h3>เงินสดตลอดเกม</h3>${cashChart(s.hist)}<h3>เฉลยตลาด: ใครอยู่ในเมืองนี้</h3><div class="legend"><span class="city">ทั้งเมือง</span><span class="us">ลูกค้าเรา</span></div><p style="font-size:12px;color:var(--mute);margin:-4px 0 10px">ดูว่าลูกค้าเราหน้าตาต่างจากคนทั้งเมืองตรงไหน ตัวเลขขวาคือจำนวนลูกค้าเรา</p><div class="bars">`+
  TAGS.map((g,k)=>`<div class="brow"><span style="color:${g.c}">${g.n}</span><span class="btrack"><i style="width:${tot[k]/mx*100}%;background:${g.c}"></i><em style="width:${s.mix[k]/mu*100}%;background:${g.c}"></em></span><span class="n">${fmt(s.mix[k])}</span></div>`).join('')+'</div>';
  h+=`<h3>ร้านในตลาด</h3><div class="shops">`+G.shops.map(x=>`<div class="shop"><span style="color:${x.color}">${esc(x.name)}${x.alive?'':' (ปิดกิจการ)'}</span><small>${fmt(x.cust)} คน, ${money(x.cash)}, ${x.rep.toFixed(1)} ดาว</small></div>`).join('')+'</div>';
- h+=`<p class="lore" style="margin-top:12px">${esc(BRANDS[s.brand].real)}</p><div class="row"><button class="ghost" id="copy">คัดลอกข้อมูลการเล่น</button><button id="seemap">ดูแผนที่เฉลย</button><button class="go" id="again">เล่นอีกครั้ง</button></div>`;
+ h+=`<p class="lore" style="margin-top:12px">${esc(BRANDS[s.brand].real)}</p><div class="row"><button class="ghost" id="share">ส่งผลการเล่น</button><button id="seemap">ดูแผนที่เฉลย</button><button class="go" id="again">เล่นอีกครั้ง</button></div>`;
  for(const H of G.hex)H.known=true;sheet(h)}
 
 function snap(){try{window.claude?.hot?.snapshot?.(()=>G)}catch(e){}}
-// tutorial mode: one short step at a time, most steps wait for the player to do the thing
+
+/* ---------- share play data: one short code, sent through the phone's share menu ---------- */
+async function playCode(){const s=me(G);
+ // compact: rows instead of objects, then deflate and base64url
+ const d={v:2,s:G.seed,b:s.brand,o:G.over?G.over.why:null,l:G.log.filter(x=>x.c!==undefined).map(x=>[x.t,x.c,x.cash]),
+  a:G.tele.map(x=>[x.t,x.who,x.card,x.tg])};
+ const raw=new TextEncoder().encode(JSON.stringify(d));
+ try{const cs=new CompressionStream('deflate-raw'),w=cs.writable.getWriter();w.write(raw);w.close();
+  const buf=new Uint8Array(await new Response(cs.readable).arrayBuffer());let bin='';for(const c of buf)bin+=String.fromCharCode(c);
+  return 'TNM2.'+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+ catch(e){return JSON.stringify(d)}}
+async function sharePlay(btn){const code=await playCode(),s=me(G);
+ const text='ผลเล่น ตลาดในหมอก ('+BRANDS[s.brand].n+' ไตรมาส '+Math.min(G.turn,MAXT)+')\n'+code;
+ if(navigator.share){try{await navigator.share({text});btn.textContent='ส่งแล้ว';return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);btn.textContent='คัดลอกแล้ว วางในแชตได้เลย';return}catch(e){}
+ sheet(`<h2>ส่งผลการเล่น</h2><p style="font-size:13px;color:var(--mute)">กดค้างที่กล่องแล้วเลือกคัดลอก</p><textarea class="codebox" readonly>${esc(text)}</textarea><div class="row"><button class="go" data-a="closesheet">ปิด</button></div>`);
+ const ta=document.querySelector('.codebox');ta&&ta.select()}
+
+function legendSheet(){
+ const ic=(inner,vb='0 0 44 44')=>`<svg class="lg-i" viewBox="${vb}" width="38" height="38" aria-hidden="true">${inner}</svg>`,
+  row=(i,t,d)=>`<div class="lg">${i}<div><b>${t}</b><span>${d}</span></div></div>`,hexP='<polygon points="22,4 38,13 38,31 22,40 6,31 6,13" ';
+ sheet(`<h2>อ่านแผนที่</h2><p style="font-size:13px;color:var(--mute)">สิ่งที่เห็นบนแผนที่ และแต่ละอย่างบอกอะไร</p>
+ <h3>ในช่อง</h3>
+ ${row(ic(hexP+'fill="#433d5e"/><circle cx="14" cy="22" r="3.5" fill="#fff" opacity=".7"/><circle cx="24" cy="22" r="3.5" fill="#fff" opacity=".7"/><circle cx="34" cy="22" r="3.5" fill="#fff" opacity=".7"/>'),'จุดขาว','ประมาณว่าช่องนั้นมีคนมากแค่ไหน 1 จุดน้อย 3 จุดเยอะ ยังไม่รู้ว่าเป็นคนแบบไหน')}
+ ${row(ic(hexP+'fill="#433d5e"/><text x="22" y="27" text-anchor="middle" font-size="14" fill="#fff" font-family="Mitr">38</text>'),'ตัวเลข','จำนวนคนจริงในช่อง รู้เมื่อสำรวจแล้ว และเปิดดูแท็กลูกค้าได้')}
+ ${row(ic(hexP+'fill="#2c2934"/><text x="22" y="28" text-anchor="middle" font-size="14" fill="#9d96a8">?</text>'),'หมอก (?)','ยังไม่เห็นว่ามีอะไร เปิดสาขาใกล้ๆ หรือส่งทีมสำรวจ')}
+ ${row(ic('<rect x="4" y="19" width="36" height="6" rx="3" fill="#00000055"/><rect x="4" y="19" width="16" height="6" rx="3" fill="#e0704f"/><rect x="20" y="19" width="9" height="6" fill="#3fa98a"/>'),'แถบเล็กใต้ช่อง','ส่วนแบ่ง ใครกินลูกค้าช่องนั้นไปเท่าไหร่ สีคือสีของร้าน')}
+ ${row(ic('<path d="M16 6 V38" stroke="#ebe7f0" stroke-width="2.5"/><path d="M17 6 H34 L30 13 L34 20 H17 Z" fill="#3fa98a"/>'),'ธง','ฐานของร้านนั้น ช่องที่กินเกินครึ่งนานพอ ลูกค้าย้ายออกยาก ร้านอื่นต้องดึงแรงกว่าปกติ')}
+ ${row(ic(hexP+'fill="#6cc3c933" stroke="#6cc3c9" stroke-width="2" stroke-dasharray="4 3"/>'),'เส้นประฟ้า','พื้นที่ที่ทีมสำรวจจะเปิดผลให้เมื่อจบไตรมาส')}
+ <h3>สิ่งที่ตั้งอยู่</h3>
+ ${row(ic('<use href="#shop" width="44" height="44" style="color:#e0704f"/>'),'ร้านค้า','สีบอกเจ้าของ ป้าย "เรา" คือสาขาของเรา คู่แข่งเล่นด้วยกติกาเดียวกับเรา')}
+ ${row(ic('<circle cx="22" cy="22" r="15" fill="#1d1b22" stroke="#9d96a8" stroke-width="2" stroke-dasharray="3 3"/><circle cx="22" cy="22" r="9" fill="#cfa77a"/><text x="22" y="25" text-anchor="middle" font-size="8" fill="#1d1b22" font-family="Mitr">ไร่</text>'),'ซัพพลายเออร์ (ไร่ โรง คลัง)','เส้นประคือยังว่าง ใช้การ์ดทำสัญญาเพื่อได้ต้นทุนถูก คุณภาพสูง หรือรับลูกค้าได้มากขึ้น วงสีเต็มคือมีเจ้าของแล้ว')}
+ ${row(ic('<use href="#land" width="44" height="44"/>'),'เจ้าของทำเล','ขึ้นค่าเช่าทุกต้นปี เว้นแต่ทำสัญญาเช่ายาว')}
+ ${row(ic('<use href="#inf" width="44" height="44"/>'),'อินฟลูเอนเซอร์','รีวิวแล้วคนรู้จักพุ่ง แต่มีโอกาสเกิดดราม่า')}
+ ${row(ic('<use href="#inv" width="44" height="44"/>'),'นักลงทุน','ให้ทุนก้อนใหญ่ แต่ถ้าไม่โตตามเป้าต้องคืนเงินพร้อมดอก')}
+ <h3>ลูกค้าและคู่แข่ง</h3>
+ <p class="lgp"><b>ลูกค้าล้นร้าน</b> ถ้าคนอยากมาเกินที่ร้านรับได้ ส่วนที่ล้นไปหาร้านอื่นและชื่อเสียงเราตก เพิ่มสาขา จ้างพนักงาน หรือยกคุณภาพเพื่อรับให้ทัน</p>
+ <p class="lgp"><b>ทำให้คู่แข่งหมดแรง</b> คู่แข่งล้มเมื่อเงินติดลบและขาดทุนติดกัน 3 ไตรมาส ทางที่ได้ผลคือเปิดสาขาหรือทำโปรในย่านของเขา ดึงลูกค้าของเขามา แล้วรอให้รายได้เขาแห้ง</p>
+ <p class="lgp"><b>สกิลของแบรนด์</b> ปุ่มสกิลซ้ายล่างใช้ได้ไม่เสียกำลังทีม มีคูลดาวน์ อย่าลืมใช้ทุกครั้งที่พร้อม</p>
+ <div class="row"><button class="go" data-a="closesheet">เข้าใจแล้ว</button></div>`)}
+// tutorial mode: forced, hands-on. Everything except the highlighted thing is dimmed and cannot be tapped.
+// step fields: sel = what is spotlit, allow = what may be tapped (default: sel), wait = event that ends the step
+// (no wait = "ถัดไป" button), need = skip the step when this is false, skip = show a "skip this step" link
 const TUT=[
- {wait:'placed',pos:'top',text:'เลือกช่องที่มีเส้นเหลืองเพื่อเปิดร้านแรก กดค้างช่องไหนก็ได้เพื่อดูว่าย่านนั้นมีคนแบบไหน'},
- {sel:'.stats',pos:'bottom',text:'แถบนี้คือสถานะร้าน เงินสด ลูกค้าที่คาดไตรมาสนี้ ชื่อเสียง และเงินพอใช้อีกกี่ไตรมาส แพ้เมื่อเงินติดลบแล้วยังขาดทุนติดกันครบ 3 ไตรมาส'},
- {sel:'#rivals',wait:'rival',pos:'bottom',text:'นี่คือคู่แข่ง เล่นด้วยกติกาเดียวกับเรา แตะชื่อร้านเพื่อดูนิสัยและค่าสถานะ'},
- {sel:'#hand',wait:'played',pos:'top',text:'แตะการ์ดสองครั้งเพื่อใช้ ครั้งแรกการ์ดจะยกขึ้น ครั้งที่สองคือยืนยัน กดค้างเพื่อดูรายละเอียด ลองใช้สักใบ'},
- {sel:'.board',wait:'survey',pos:'top',text:'จุดบนช่องบอกแค่ว่าคนเยอะแค่ไหน ใช้การ์ด "ส่งทีมสำรวจ" แล้วแตะช่อง เพื่อดูแท็กลูกค้าจริงในไตรมาสหน้า'},
- {sel:'.board',wait:'hex',pos:'top',text:'แถบเล็กใต้ช่องคือส่วนแบ่ง ใครกินลูกค้าช่องนั้นไปเท่าไหร่ แตะช่องไหนก็ได้เพื่อดู'},
+ {sel:'.board',wait:'selected',pos:'bottom',text:'ขั้นแรก เลือกที่ตั้งร้าน ทำเลสำคัญที่สุด แตะช่องที่มีเส้นเหลืองได้เลย ย่านมหาลัยเต็มไปด้วยนักศึกษางบน้อย ออฟฟิศคือคนรีบที่จ่ายเก่ง หมู่บ้านคือครอบครัวขาประจำ ใกล้คู่แข่งต้องแย่งลูกค้า ไกลเกินคนก็น้อย กดค้างช่องไหนก็ได้เพื่อดูว่าย่านนั้นเป็นแบบไหน'},
+ {sel:'#banner',allow:['#banner','.board'],wait:'placed',pos:'bottom',text:'แถบนี้บอกย่าน คนมากน้อย และห่างคู่แข่งกี่ช่อง ถ้าพอใจกด "เปิดร้านที่นี่" ยังเปลี่ยนใจแตะช่องอื่นได้'},
+ {sel:'.stats',pos:'bottom',text:'แถบสถานะร้าน เงินสด ชื่อเสียง คุณภาพสินค้า ตัวเลขเหล่านี้เปลี่ยนตามการ์ดที่เล่นทันที ตัวเลขสีเขียวหรือส้มคือกำไรที่คาดไตรมาสนี้'},
+ {sel:'#tLoad',pos:'bottom',text:'ลูกค้าที่คาดว่าจะมา กับที่ร้านรับได้ ถ้ามาเกินที่รับได้ จะขึ้นว่า "ล้น กี่คน" ส่วนที่ล้นไปหาร้านอื่น และชื่อเสียงเราตก แก้ด้วยสาขา พนักงาน หรือคุณภาพ'},
+ {sel:'#tStreak',pos:'bottom',text:'ช่องนี้คือนาฬิกานับถอยหลังความล้ม เงินยังพอ จะบอกว่าอีกกี่ไตรมาส ถ้าเงินติดลบ แล้วขาดทุนติดกันครบ 3 ไตรมาส คือแพ้ ไตรมาสที่กำไรจะเริ่มนับใหม่'},
+ {sel:'#news',need:()=>G.events.length>0||!!G.rumor,pos:'bottom',text:'ข่าวประจำไตรมาส บอกเหตุการณ์ของเมือง และบอกว่าควรรับมือยังไง ส่วนข่าวลือคือแผนของคู่แข่งที่ยังไม่ยืนยัน ใช้การ์ดเช็กข่าวได้'},
+ {sel:'#rivals',wait:'rival',pos:'bottom',text:'นี่คือคู่แข่ง เล่นด้วยกติกาเดียวกับเรา ชื่อร้านมีชื่อเสียงและเงินสดต่อท้าย (เครื่องหมาย ? คือยังไม่ได้ส่อง) แตะชื่อร้านเพื่อดูรายละเอียด'},
+ {sel:'#insp',allow:['#insp'],pos:'bottom',text:'รายละเอียดคู่แข่ง เงินสด ลูกค้า สาขา วิธีทำให้เขาหมดแรงคือแย่งลูกค้าในย่านเขาด้วยสาขาหรือโปร แล้วรอให้รายได้เขาแห้ง เมื่อเงินติดลบและขาดทุน 3 ไตรมาสติด เขาจะปิดร้าน แล้วลูกค้าทั้งหมดเป็นของเรา'},
+ {sel:'#hand',allow:['#hand','#insp','#banner','.board'],wait:'played',pos:'top',skip:1,text:'นี่คือการ์ดในมือ แตะสองครั้งเพื่อใช้ ครั้งแรกการ์ดจะยกขึ้น ครั้งที่สองคือยืนยัน การ์ดที่ต้องเลือกช่อง แตะการ์ดแล้วแตะช่องบนแผนที่ กดค้างเพื่อดูรายละเอียด ลองใช้สักใบ'},
+ {sel:'#ctrl',allow:['#ctrl .sk','#insp','.board','#banner'],wait:'skill',pos:'top',skip:1,text:'สองปุ่มนี้คือสกิลของแบรนด์เรา ใช้ได้โดยไม่เสียกำลังทีม มีคูลดาวน์ ปุ่มที่ขอบเรืองแสงคือพร้อมใช้ ใช้ให้คุ้มทุกครั้งที่พร้อม ลองกดสักปุ่ม'},
+ {sel:'.board',allow:['#hand','#insp','#banner','.board'],need:()=>G.hand.includes('survey'),wait:'survey',pos:'top',skip:1,text:'จุดขาวบนช่องบอกแค่ว่าคนเยอะแค่ไหน ใช้การ์ด "ส่งทีมสำรวจ" แล้วแตะช่อง เพื่อรู้ว่าเป็นคนแบบไหน ผลมาเมื่อจบไตรมาส'},
+ {sel:'.board',wait:'hex',pos:'top',skip:1,text:'แตะช่องไหนก็ได้ เพื่อดูส่วนแบ่ง ใครกินลูกค้าช่องนั้นเท่าไหร่ (แถบเล็กใต้ช่อง) ธงคือฐานที่ลูกค้าย้ายออกยาก วงกลมคือซัพพลายเออร์ที่ใช้การ์ดทำสัญญาได้'},
+ {sel:'#legend',wait:'legend',pos:'bottom',text:'ปุ่มนี้สรุปทุกสัญลักษณ์บนแผนที่ ทั้งจุด ตัวเลข ธง ร้านค้า ซัพพลายเออร์ ลองกดดู อ่านเสร็จกดปิดได้เลย'},
  {sel:'#end',wait:'endTurn',pos:'top',text:'ใช้กำลังทีม (จุดสีเหลือง) พอแล้ว กด "จบไตรมาส" เพื่อดูผล'},
- {wait:'reward',pos:'top',text:'เลือกการ์ดใหม่ 1 ใบ ใบนั้นจะขึ้นมือให้ใช้ไตรมาสนี้เลย แล้วเข้าเด็คหลังใช้ หรือคัดการ์ดที่ไม่อยากได้ออก จะย่อไว้ไปดูแผนที่ก่อนก็ได้'},
- {sel:'#mybtn',wait:'mysheet',pos:'bottom',text:'แตะ "ร้านเรา" เพื่อดูเป้าหมาย ลูกค้าแต่ละกลุ่ม และเงินที่คาดว่าจะได้ไตรมาสนี้'},
- {sel:'.board',pos:'top',text:'วงกลมบนแผนที่คือซัพพลายเออร์ ใช้การ์ดทำสัญญาเพื่อยึดก่อนคู่แข่ง ยิ่งร้านใหญ่และอยู่ใกล้ ยิ่งมีโอกาสสำเร็จ'},
- {sel:'.board',pos:'top',text:'ช่องที่เรากินเกินครึ่งนานพอจะเป็นฐาน มีธงสีร้านเรา ลูกค้าย้ายออกยาก มีฐานครบทุกย่านและได้ลูกค้า 70% ของเมือง = ผูกขาดตลาด ชนะทันที'},
+ {wait:'reward',allow:['#reopen'],pos:'top',text:'เลือกการ์ดใหม่ 1 ใบ ใบนั้นจะขึ้นมือให้ใช้ไตรมาสนี้เลย หรือคัดการ์ดที่ไม่อยากได้ออก จะย่อไว้ไปดูแผนที่ก่อนก็ได้'},
+ {sel:'#mybtn',wait:'mysheet',pos:'bottom',text:'แตะ "ร้านเรา" เพื่อดูเป้าหมาย ลูกค้าแต่ละกลุ่ม และกำไรที่คาดว่าจะได้ไตรมาสนี้'},
+ {wait:'sheetclosed',pos:'top',text:'อ่านเป้าหมายและตัวเลขของร้านเรา แล้วกดปิดเมื่อพร้อม'},
+ {sel:'.board',pos:'top',text:'วงกลมซัพพลายเออร์ ใช้การ์ดทำสัญญาเพื่อยึดก่อนคู่แข่ง ก่อนใช้จะเห็นโอกาสสำเร็จเป็นเปอร์เซ็นต์ ยิ่งร้านใหญ่และอยู่ใกล้ ยิ่งสำเร็จง่าย ช่องที่เรากินเกินครึ่งนานพอจะเป็นฐาน มีฐานครบทุกย่านและได้ลูกค้า 70% ของเมือง = ผูกขาดตลาด ชนะทันที'},
  {sel:'#deck',pos:'top',text:'ปุ่มเด็คดูการ์ดที่เหลือ และจ่ายจั่วมือใหม่ได้ไตรมาสละครั้ง พร้อมแล้ว ลุยเลย'}];
-function tutStep(){return UI.tut&&UI.tutStep<TUT.length?TUT[UI.tutStep]:null}
+function tutSkipDead(){while(UI.tut&&UI.tutStep<TUT.length&&TUT[UI.tutStep].need&&!TUT[UI.tutStep].need())UI.tutStep++}
+function tutStep(){if(!UI.tut||!G)return null;tutSkipDead();return UI.tutStep<TUT.length?TUT[UI.tutStep]:null}
 function tutEvent(name){const st=tutStep();if(st&&st.wait===name){UI.tutStep++;renderTut()}}
-function renderTut(){const box=$('tut');document.querySelectorAll('.tut-hl').forEach(el=>el.classList.remove('tut-hl'));
- const st=tutStep();if(!st||(G.phase==='brand')){box.hidden=true;return}
- box.hidden=false;box.className='tut '+st.pos;
- box.innerHTML=`<div class="tut-top"><span>สอนเล่น ${UI.tutStep+1}/${TUT.length}</span><button class="hx-x" data-a="tutoff" aria-label="ปิดโหมดสอนเล่น">×</button></div><p>${st.text}</p>${st.wait?'':`<div class="i-act"><button class="go" data-a="tutnext">${UI.tutStep===TUT.length-1?'เริ่มเล่นเอง':'ถัดไป'}</button></div>`}`;
- if(st.sel){const el=document.querySelector(st.sel);if(el)el.classList.add('tut-hl')}}
+function renderTut(){const box=$('tut'),st=tutStep();
+ if(!st||G.phase==='brand'){box.hidden=true;delete document.body.dataset.tut;placeSpot();return}
+ box.hidden=false;box.className='tut '+st.pos;document.body.dataset.tut=st.pos;
+ const last=UI.tutStep===TUT.length-1;
+ box.innerHTML=`<div class="tut-top"><span>สอนเล่น ${UI.tutStep+1}/${TUT.length}</span><button class="hx-x" data-a="tutoff" aria-label="ปิดโหมดสอนเล่น">×</button></div><p>${st.text}</p>${st.wait?(st.skip?`<div class="tut-actions"><button class="skipstep" data-a="tutskip">ข้ามขั้นนี้</button></div>`:''):`<div class="tut-actions"><button class="go" data-a="tutnext">${last?'เริ่มเล่นเอง':'ถัดไป'}</button></div>`}`;
+ requestAnimationFrame(placeSpot)}
+function placeSpot(){const sp=$('spot'),st=tutStep();
+ const none=()=>{sp.className='none';sp.style.cssText=''};
+ if(!st||!st.sel||G.phase==='brand'||$('veil').innerHTML)return none();
+ const el=document.querySelector(st.sel);if(!el)return none();
+ let r=el.getBoundingClientRect();if(r.width<4||r.height<4)return none();
+ if(r.bottom<0||r.top>innerHeight){el.scrollIntoView({block:'center'});r=el.getBoundingClientRect()}
+ const p=6;sp.className='';sp.style.left=(r.left-p)+'px';sp.style.top=(r.top-p)+'px';sp.style.width=(r.width+p*2)+'px';sp.style.height=(r.height+p*2)+'px'}
+function tutAllowed(el){const st=tutStep();if(!st||G.phase==='brand')return true;
+ if(el.closest('#tut,#veil,#toast'))return true;
+ const al=st.allow||(st.sel?[st.sel]:[]);return al.some(s=>el.closest(s))}
+function tutBlock(e){if(!UI.tut||!G)return;const t=e.target;if(!t||!t.closest||tutAllowed(t))return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ if(e.type==='click'||e.type==='pointerdown'){const sp=$('spot');sp.classList.remove('nudge');void sp.offsetWidth;sp.classList.add('nudge');if(e.type==='click'){sfx('warn');toast('ทำตามขั้นตอนที่ไฮไลต์ก่อน หรือกด "ข้ามขั้นนี้" ได้')}}}
+['pointerdown','pointerup','click','contextmenu'].forEach(ev=>document.addEventListener(ev,tutBlock,true));
+addEventListener('scroll',()=>requestAnimationFrame(placeSpot),{passive:true});addEventListener('resize',()=>requestAnimationFrame(placeSpot));
 // pointer, click and keyboard input
 // long press on a card or skill opens details; a tap uses it (see tapCard / tapSkill)
 let lpT=0,lpFired=false,lpX=0,lpY=0;
@@ -1130,12 +1377,15 @@ function onClick(e){
  if(t.dataset.b!==undefined&&G.phase==='brand'){UI.pick=t.dataset.b;document.querySelectorAll('.bcard').forEach(b=>{const on=b.dataset.b===UI.pick;b.classList.toggle('pick',on);b.setAttribute('aria-selected',on)});pickInfo();return}
  if(t.dataset.lock!==undefined){const b=LOCKED[+t.dataset.lock];toast(b.n+' ยังไม่เปิดในเดโม: '+b.line);return}
  if(t.dataset.mode!==undefined){UI.tut=t.dataset.mode==='tut';document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b===t));return}
- if(a==='tutnext'){UI.tutStep++;renderTut();return}
- if(a==='tutoff'){UI.tut=false;renderTut();toast('ปิดโหมดสอนเล่นแล้ว');return}
+ if(a==='thm'){setTheme(FX.theme==='dark'?'light':'dark');return}
+ if(a==='snd'){setSound(!FX.on);return}
+ if(id==='legend'){tutEvent('legend');legendSheet();return}
+ if(a==='tutnext'||a==='tutskip'){sfx('next');if(UI.mode==='rival')clearSel();UI.tutStep++;render();return}
+ if(a==='tutoff'){UI.tut=false;renderTut();placeSpot();toast('ปิดโหมดสอนเล่นแล้ว');return}
  if(id==='pickgo'){UI.brand=UI.pick;G.phase='start';render();return}
  // map
- if(t.dataset.i!==undefined){if(hexLp){hexLp=false;return}const i=+t.dataset.i;
-  if(G.phase==='start'){if(canPlace(G,i)){UI.sel=i;render()}else toast('ช่องนี้มีร้านหรือ NPC อยู่แล้ว เลือกช่องอื่น');return}
+ if(t.dataset.i!==undefined){if(hexLp){hexLp=false;return}const i=+t.dataset.i;sfx('tap');
+  if(G.phase==='start'){if(canPlace(G,i)){UI.sel=i;render();tutEvent('selected')}else toast('ช่องนี้มีร้านหรือ NPC อยู่แล้ว เลือกช่องอื่น');return}
   if(G.phase!=='play')return;
   if(UI.mode==='target'||(UI.mode==='confirm'&&UI.pendT!=null)){const tg=UI.card!==null?CARDS[G.hand[UI.card]].tg:BRANDS[s.brand][UI.skill].tg;
    if(!targets(G,s,tg).includes(i)){toast('ช่องนี้ใช้ไม่ได้ เลือกช่องที่มีเส้นประ');return}
@@ -1145,11 +1395,11 @@ function onClick(e){
  // hand
  if(t.classList.contains('card')&&t.dataset.ix!==undefined){if(e.detail===0)tapCard(+t.dataset.ix);return}
  if(t.dataset.sk!==undefined){tapSkill(t.dataset.sk);return}
- if(a==='confirm'){const tt=UI.pendT;if(UI.card!==null){playCard(UI.card,tt??undefined);return}const k=UI.skill,S=BRANDS[s.brand][k];const r=useSkill(G,k,tt??undefined);if(tt!=null)UI.sel=tt;clearSel();render();toast(r||S.n);return}
+ if(a==='confirm'){const tt=UI.pendT;if(UI.card!==null){playCard(UI.card,tt??undefined);return}const k=UI.skill,S=BRANDS[s.brand][k];const r=useSkill(G,k,tt??undefined);sfx('sup');setTimeout(()=>tutEvent('skill'));if(tt!=null)UI.sel=tt;clearSel();render();toast(r||S.n);return}
  if(a==='repick'){UI.pendT=null;UI.sel=null;UI.mode='target';render();return}
  if(a==='sheetx'||a==='minrep'){closeSheet();render();if(UI.offerPending)toast('ดูแผนที่ได้ เลือกการ์ดรางวัลก่อนแล้วค่อยเล่นต่อ');return}
  if(id==='reopen'){showReport();return}
- if(a==='place'&&G.phase==='start'&&UI.sel!=null&&canPlace(G,UI.sel)){const i=UI.sel;placePlayer(G,UI.brand,i);UI.sel=i;if(UI.tut){UI.mode=null;UI.tutStep=0;tutEvent('placed')}else{UI.mode=UI.coach?'coach':null;UI.coachStep=1}UI.coach=false;render();return}
+ if(a==='place'&&G.phase==='start'&&UI.sel!=null&&canPlace(G,UI.sel)){const i=UI.sel;sfx('play');placePlayer(G,UI.brand,i);UI.sel=i;if(UI.tut){UI.mode=null;const pi=TUT.findIndex(x=>x.wait==='placed');if(UI.tutStep<=pi)UI.tutStep=pi+1}else{UI.mode=UI.coach?'coach':null;UI.coachStep=1}UI.coach=false;render();return}
  if(a==='simple'||a==='deep'){UI.deep=a==='deep';renderInsp();return}
  if(a==='coachnext'){UI.coachStep=1;renderInsp();return}
  if(t.dataset.rv!==undefined){tutEvent('rival');const id=+t.dataset.rv;if(UI.mode==='rival'&&UI.rival===id)clearSel();else{clearSel();UI.mode='rival';UI.rival=id}render();return}
@@ -1158,21 +1408,21 @@ function onClick(e){
  if(t.dataset.tag!==undefined){if(UI.mode==='tag'&&UI.card!==null&&CARDS[G.hand[UI.card]]?.tg==='tag')playCard(UI.card,+t.dataset.tag);return}
  if(a==='useSk'){const k=UI.skill;UI.skill=null;startSkill(k);return}
  if(id==='deck'){deckSheet();return}
- if(id==='redraw'){if(redraw(G)){closeSheet();UI.handTurn=-1;clearSel();render();toast('จั่วมือใหม่แล้ว')}return}
+ if(id==='redraw'){if(redraw(G)){sfx('flip');G.tele.push({t:G.turn,who:0,card:'redraw',tg:null});closeSheet();UI.handTurn=-1;clearSel();render();toast('จั่วมือใหม่แล้ว')}return}
  if(id==='mybtn'){if(G.phase==='play'){mySheet();tutEvent('mysheet')}return}
  if(a==='closesheet'){closeSheet();return}
  if(id==='pointme'){closeSheet();UI.flash=true;renderMap();UI.flash=false;$('map').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});return}
- if(id==='end'){clearSel();const rp=endTurn(G);render();report(rp);tutEvent('endTurn');return}
+ if(id==='end'){sfx('end');clearSel();const rp=endTurn(G);render();report(rp);tutEvent('endTurn');return}
  // offer
  if(t.dataset.o!==undefined){document.querySelectorAll('.offer .card').forEach(c=>c.classList.toggle('pickd',c===t));const C=CARDS[t.dataset.o];$('odesc').innerHTML=`<b>${esc(C.n)}</b> ${esc(C.d)}`;$('takeo').disabled=false;$('takeo').dataset.k=t.dataset.o;return}
- if(id==='takeo'){tutEvent('reward');UI.offerPending=false;UI.report=null;takeReward(G,t.dataset.k);if(UI.hid.length===G.hand.length-1)UI.hid.push(++UI.uid);closeSheet();toast('ได้ '+CARDS[t.dataset.k].n+' ขึ้นมือแล้ว ใช้ได้ไตรมาสนี้เลย');render();return}
+ if(id==='takeo'){sfx('reward');tutEvent('reward');G.tele.push({t:G.turn,who:0,card:'take:'+t.dataset.k,tg:null});UI.offerPending=false;UI.report=null;takeReward(G,t.dataset.k);if(UI.hid.length===G.hand.length-1)UI.hid.push(++UI.uid);closeSheet();toast('ได้ '+CARDS[t.dataset.k].n+' ขึ้นมือแล้ว ใช้ได้ไตรมาสนี้เลย');render();return}
  if(id==='cutcard'){cutSheet();return}
  if(id==='cutback'){showReport();return}
- if(t.dataset.cut!==undefined){tutEvent('reward');const k=t.dataset.cut;if(removeCard(G,k)){UI.offerPending=false;UI.report=null;closeSheet();toast('เอา'+CARDS[k].n+'ออกจากเด็คแล้ว');render()}return}
+ if(t.dataset.cut!==undefined){tutEvent('reward');const k=t.dataset.cut;if(removeCard(G,k)){G.tele.push({t:G.turn,who:0,card:'cut:'+k,tg:null});UI.offerPending=false;UI.report=null;closeSheet();toast('เอา'+CARDS[k].n+'ออกจากเด็คแล้ว');render()}return}
  if(id==='skip'){tutEvent('reward');UI.offerPending=false;UI.report=null;closeSheet();render();return}
  if(id==='final'||id==='final2'){final();return}
  if(id==='seemap'){closeSheet();render();return}
- if(id==='copy'){const txt=JSON.stringify({seed:G.seed,brand:s.brand,log:G.log,actions:G.tele});navigator.clipboard?.writeText(txt).then(()=>{t.textContent='คัดลอกแล้ว'},()=>{t.textContent='คัดลอกไม่ได้'});return}
+ if(id==='share'){sharePlay(t);return}
  if(id==='again'||id==='again2'){closeSheet();start({});return}
 }
 document.addEventListener('click',onClick);
@@ -1181,7 +1431,7 @@ let rz=0;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnima
 
 // start / hot reload
 function start(data){
- UI.offerPending=false;UI.tutStep=0;UI.report=null;clearSel();UI.sel=null;UI.handTurn=-1;UI.num={};handEls.clear();$('hand').innerHTML='';
+ UI.offerPending=false;UI.tutStep=0;UI.report=null;UI.seen={};clearSel();UI.sel=null;UI.handTurn=-1;UI.num={};handEls.clear();$('hand').innerHTML='';
  if(data&&data.v===7&&data.hex){G=data;UI.coach=false}else{G=newWorld((Date.now()%2147483647)|0);UI.coach=true}
  render();ticker();
 }
