@@ -5852,7 +5852,7 @@ function mySheet() {
   h += `<h3>กำไรแต่ละไตรมาส</h3>${profitChart(s.hist)}<h3>เงินสด</h3>${cashChart(s.hist)}`;
   if (s.debt)
     h += `<h3>หนี้</h3><div class="kv">${row('เงื่อนไขนักลงทุน', 'ลูกค้า ' + s.debt.target + ' คน ภายในไตรมาส ' + s.debt.due)}${row('ถ้าไม่ถึง', 'จ่ายคืน ฿75k')}</div>`;
-  h += `<div class="row"><button class="ghost" id="share">ส่งผลการเล่น</button><button id="pointme">ชี้ร้านเราบนแผนที่</button><button class="go" data-a="closesheet">ปิด</button></div>`;
+  h += `<div class="row"><button class="ghost" id="share">คัดลอกผลการเล่น</button><button id="pointme">ชี้ร้านเราบนแผนที่</button><button class="go" data-a="closesheet">ปิด</button></div>`;
   sheet(h);
 }
 const DIS_D = {
@@ -5950,7 +5950,7 @@ function final() {
       )
       .join('') +
     '</div>';
-  h += `<p class="lore" style="margin-top:12px">${esc(BRANDS[shop.brand].real)}</p><div class="row"><button class="ghost" id="share">ส่งผลการเล่น</button><button id="seemap">ดูแผนที่เฉลย</button><button class="go" id="again">เล่นอีกครั้ง</button></div>`;
+  h += `<p class="lore" style="margin-top:12px">${esc(BRANDS[shop.brand].real)}</p><div class="row"><button class="ghost" id="share">คัดลอกผลการเล่น</button><button id="seemap">ดูแผนที่เฉลย</button><button class="go" id="again">เล่นอีกครั้ง</button></div>`;
   for (const hex of game.hex) hex.known = true;
   sheet(h);
 }
@@ -5994,24 +5994,13 @@ async function sharePlay(btn) {
     Math.min(game.turn, MAXT) +
     ')\n' +
     code;
-  if (navigator.share) {
-    try {
-      await navigator.share({
-        text,
-      });
-      btn.textContent = 'ส่งแล้ว';
-      return;
-    } catch (e) {
-      if (e && e.name === 'AbortError') return;
-    }
-  }
   try {
     await navigator.clipboard.writeText(text);
     btn.textContent = 'คัดลอกแล้ว วางในแชตได้เลย';
     return;
   } catch (e) {}
   sheet(
-    `<h2>ส่งผลการเล่น</h2><p style="font-size:13px;color:var(--mute)">กดค้างที่กล่องแล้วเลือกคัดลอก</p><textarea class="codebox" readonly>${esc(text)}</textarea><div class="row"><button class="go" data-a="closesheet">ปิด</button></div>`,
+    `<h2>คัดลอกผลการเล่น</h2><p style="font-size:13px;color:var(--mute)">กดค้างที่กล่องแล้วเลือกคัดลอก</p><textarea class="codebox" readonly>${esc(text)}</textarea><div class="row"><button class="go" data-a="closesheet">ปิด</button></div>`,
   );
   const ta = document.querySelector('.codebox');
   ta && ta.select();
