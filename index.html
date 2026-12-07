@@ -5731,10 +5731,7 @@ function playCard(ix, t) {
   game.hand.splice(ix, 1);
   clearSel();
   render();
-  if (!UI.seen[k]) {
-    UI.seen[k] = 1;
-    toast((r ? r + ' · ' : '') + card.n + ': ' + card.d, 6500);
-  } else toast(r || card.n + ' ใช้แล้ว');
+  toast(r || card.n + ' ใช้แล้ว');
 }
 function report(rp) {
   UI.report = rp;
