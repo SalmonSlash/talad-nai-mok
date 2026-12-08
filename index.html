@@ -11,6 +11,7 @@
 :root {
   color-scheme: dark;
   --bg: #1d1b22;
+  --shadow: 0.45;
   --s1: #26232d;
   --s2: #302c38;
   --s3: #3a3544;
@@ -481,6 +482,15 @@ button.sun:hover {
   border-radius: 20px;
   padding: 14px 4px 4px;
 }
+@media (max-width: 639px) {
+  .board {
+    margin: 10px -12px 0;
+    padding: 14px 0 4px;
+  }
+  .board .banner {
+    margin: 8px 16px 0;
+  }
+}
 .board svg {
   display: block;
   width: 100%;
@@ -489,9 +499,62 @@ button.sun:hover {
   overflow: visible;
 }
 .hex {
-  stroke: var(--bg);
-  stroke-width: 2.5;
+  stroke: transparent;
+  stroke-width: 3.2;
   transition: fill 0.3s;
+}
+.shd {
+  opacity: var(--shadow, 0.45);
+}
+.shd path {
+  fill: #08060e;
+  fill-opacity: 0.45;
+}
+.flip,
+.pop {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.flip {
+  animation: flip 0.42s var(--d) both;
+}
+.flip .back {
+  animation: flipback 0.42s step-end var(--d) both;
+}
+.pop {
+  animation: pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d) both;
+}
+@keyframes flip {
+  0% {
+    transform: translateY(0) scaleY(1);
+    animation-timing-function: ease-in;
+  }
+  50% {
+    transform: translateY(-7px) scaleY(0.04);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+@keyframes flipback {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    transform: translateY(14px) scaleY(0.15);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scaleY(1);
+    opacity: 1;
+  }
 }
 .hex.sel {
   stroke: var(--ink);
@@ -2128,6 +2191,31 @@ body[data-tut='top'] .toast.show {
 .rdbtn:disabled {
   opacity: 0.4;
 }
+
+#hold {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  top: auto;
+  bottom: 10px;
+  z-index: 90;
+  max-width: 520px;
+  margin: 0 auto;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#hold.up {
+  top: 10px;
+  bottom: auto;
+}
+#hold .hx-x,
+#hold .seg2,
+#hold [data-district] {
+  display: none;
+}
 </style>
 </head>
 <body>
@@ -2170,6 +2258,7 @@ body[data-tut='top'] .toast.show {
  </div>
 </nav>
 <div class="toast" id="toast" role="status"></div>
+<div class="insp hide" id="hold" aria-hidden="true"></div>
 <div id="spot" class="none"></div>
 <div class="tut" id="tut" hidden role="dialog" aria-live="polite"></div>
 <div id="veil"></div>
@@ -2519,6 +2608,13 @@ function rnd(game) {
 function pick(game, a) {
   return a[Math.floor(rnd(game) * a.length)];
 }
+function shuffle(game, a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd(game) * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 function wpick(game, w) {
   let s = w.reduce((a, b) => a + b, 0),
     r = rnd(game) * s;
@@ -2560,6 +2656,23 @@ function tagShare(h) {
 }
 function density(h) {
   return h.pop < 24 ? 1 : h.pop < 34 ? 2 : 3;
+}
+function cloneGame(o) {
+  if (o === null || typeof o !== 'object') return o;
+  if (Array.isArray(o)) {
+    const n = new Array(o.length);
+    for (let i = 0; i < o.length; i++) {
+      const v = o[i];
+      n[i] = v !== null && typeof v === 'object' ? cloneGame(v) : v;
+    }
+    return n;
+  }
+  const n = {};
+  for (const k in o) {
+    const v = o[k];
+    n[k] = v !== null && typeof v === 'object' ? cloneGame(v) : v;
+  }
+  return n;
 }
 const CARDS = {
   flyer: {
@@ -3264,7 +3377,7 @@ function newWorld(seed) {
       [1, 5],
       [6, 5],
     ].map(([c, r]) => r * COLS + c);
-  const order = keys.slice().sort(() => rnd(game) - 0.5);
+  const order = shuffle(game, keys.slice());
   for (let i = 0; i < N; i++) {
     let best = 0,
       bd = 99;
@@ -3671,7 +3784,7 @@ function draw(game, n) {
   while (game.hand.length < n && tries++ < 60) {
     if (!game.deck.length) {
       if (!game.disc.length) break;
-      game.deck = game.disc.sort(() => rnd(game) - 0.5);
+      game.deck = shuffle(game, game.disc);
       game.disc = [];
     }
     const k = game.deck.splice(Math.floor(rnd(game) * game.deck.length), 1)[0];
@@ -3829,7 +3942,7 @@ function botScore(game, b) {
   );
 }
 function botEval(game, id, plan) {
-  const C = structuredClone(game);
+  const C = cloneGame(game);
   C.noLook = true;
   const b = C.shops.find((x) => x.id === id);
   b.plan = plan;
@@ -4027,6 +4140,19 @@ function startTurn(game) {
     };
   } else game.rumor = null;
 }
+const TAG_FX = new Map();
+function tagEffects(tags) {
+  const key = tags.join(',');
+  let fx = TAG_FX.get(key);
+  if (!fx) {
+    const e = { price: 0, qual: 0, aw: 0, dist: 0, promo: 0, stick: 0, nov: 0, rep: 0 },
+      spt = tags.filter((k) => TAGS[k].e.spend);
+    for (const k of tags) for (const x in TAGS[k].e) if (x !== 'spend') e[x] += TAGS[k].e[x];
+    fx = { e, sp: spt.length ? spt.reduce((a, k) => a + TAGS[k].e.spend, 0) / spt.length : 1 };
+    TAG_FX.set(key, fx);
+  }
+  return fx;
+}
 function market(game, full) {
   const alive = game.shops.filter((shop) => shop.alive);
   for (const shop of alive) {
@@ -4040,39 +4166,38 @@ function market(game, full) {
     const h = game.hex[i],
       pop = Math.max(1, h.pop),
       rows = [],
-      T = alive.map(() => 0);
+      T = alive.map(() => 0),
+      near = alive.map((s) => ({
+        s,
+        d: Math.max(0, dBr(s, i) - s.reach - (s.boost > 0 && s.brand === 'grill' ? 1 : 0)),
+        qual: qOf(game, s) - 1,
+        aw: s.aw[i],
+        promo: s.promo > 0 ? 1 : 0,
+        stick: s.share[i] * 2 + s.loyalty,
+        rep: s.rep - 3,
+        fresh: s.fresh > 0 ? 1 : 0,
+        held: !!(game.hold && game.hold[i] != null && game.hold[i] !== s.id),
+      }));
     for (const p of h.per) {
       let n = p.n * (game.fest && game.fest.d === h.d ? 1.4 : 1);
-      const e = {
-          price: 0,
-          qual: 0,
-          aw: 0,
-          dist: 0,
-          promo: 0,
-          stick: 0,
-          nov: 0,
-          rep: 0,
-        },
-        spt = p.tags.filter((k) => TAGS[k].e.spend),
-        sp = spt.length ? spt.reduce((a, k) => a + TAGS[k].e.spend, 0) / spt.length : 1;
-      for (const k of p.tags) {
-        n *= game.trend[k];
-        for (const x in TAGS[k].e) if (x !== 'spend') e[x] += TAGS[k].e[x];
-      }
+      const fx = tagEffects(p.tags),
+        e = fx.e,
+        sp = fx.sp;
+      for (const k of p.tags) n *= game.trend[k];
       if (n <= 0) continue;
-      const ex = alive.map((s) => {
-        const d = Math.max(0, dBr(s, i) - s.reach - (s.boost > 0 && s.brand === 'grill' ? 1 : 0));
-        if (d > 4) return 0;
+      const ex = near.map((c) => {
+        if (c.d > 4) return 0;
+        const s = c.s;
         let U =
           (BAL.price + e.price) * (game.priceWar ? 1.7 : 1) * (2 - s.pl) +
-          e.qual * (qOf(game, s) - 1) * 0.7 +
-          (e.aw * s.aw[i]) / 40 +
-          e.promo * (s.promo > 0 ? 1 : 0) +
-          e.stick * (s.share[i] * 2 + s.loyalty) +
-          (s.rep - 3) * (0.6 + e.rep) -
-          (e.dist + game.rain) * d * 0.9 +
-          e.nov * (s.fresh > 0 ? 1 : 0);
-        if (game.hold && game.hold[i] != null && game.hold[i] !== s.id) U -= BAL.holdPen;
+          e.qual * c.qual * 0.7 +
+          (e.aw * c.aw) / 40 +
+          e.promo * c.promo +
+          e.stick * c.stick +
+          c.rep * (0.6 + e.rep) -
+          (e.dist + game.rain) * c.d * 0.9 +
+          e.nov * c.fresh;
+        if (c.held) U -= BAL.holdPen;
         for (const k of p.tags) U += s.tb[k];
         return Math.exp(U);
       });
@@ -4148,7 +4273,7 @@ function updateInfluence(game, notes) {
   }
 }
 function forecast(game) {
-  const C = structuredClone(game),
+  const C = cloneGame(game),
     s = me(C);
   C.noLook = true;
   endTurn(C);
@@ -4436,6 +4561,9 @@ const UI = {
   num: {},
   deal: false,
   seen: {},
+  fx: {},
+  cloud: null,
+  shown: null,
 };
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = (x) => Math.round(x).toLocaleString('th-TH');
@@ -4476,18 +4604,29 @@ function esc(x) {
       })[c],
   );
 }
+const TILT = (55 * Math.PI) / 180,
+  SY = Math.sin(TILT),
+  SZ = Math.cos(TILT),
+  TH = R * 0.34,
+  DROP = TH * SZ;
 function center(i) {
   const c = i % COLS,
     r = Math.floor(i / COLS);
-  return [W / 2 + 6 + c * W + ((r & 1) * W) / 2, R + 6 + r * R * 1.5];
+  return [W / 2 + 2 + c * W + ((r & 1) * W) / 2, 6 + (R + r * R * 1.5) * SY];
 }
-function hexPts(x, y) {
-  let p = [];
-  for (let k = 0; k < 6; k++) {
-    const a = (Math.PI / 180) * (60 * k - 30);
-    p.push((x + R * Math.cos(a)).toFixed(1) + ',' + (y + R * Math.sin(a)).toFixed(1));
-  }
-  return p.join(' ');
+function hexPts(x, y, rad = R, ks = [0, 1, 2, 3, 4, 5], dy = 0) {
+  return ks
+    .map((k) => {
+      const a = (Math.PI / 180) * (60 * k - 30);
+      return (x + rad * Math.cos(a)).toFixed(1) + ',' + (y + dy + rad * Math.sin(a) * SY).toFixed(1);
+    })
+    .join(' ');
+}
+function sidePts(x, y) {
+  return hexPts(x, y, R, [1, 2, 3]) + ' ' + hexPts(x, y, R, [3, 2, 1], DROP);
+}
+function shade(c, f) {
+  return '#' + [1, 3, 5].map((k) => Math.round(parseInt(c.slice(k, k + 2), 16) * f).toString(16).padStart(2, '0')).join('');
 }
 function tagChips(arr, tot) {
   return (
@@ -4784,10 +4923,43 @@ function pickInfo() {
     `<span class="pn">${esc(b.n)}</span><span>${esc(b.line)}</span><span><b>Passive</b> ${esc(b.pas.n)}&nbsp;&nbsp;<b>สกิล</b> ${esc(b.s1.n)}, ${esc(b.s2.n)}</span>`;
   $('pickgo').textContent = 'เล่นเป็น ' + b.n;
 }
+const FLIP_MS = 420,
+  POP_MS = 450,
+  SHD = [0, 1, 2]
+    .map((k) => {
+      let d = '';
+      for (let i = 0; i < N; i++) {
+        const [x, y] = center(i);
+        d += 'M' + hexPts(x + 1 + k * 0.8, y + DROP + 1.5 + k * 1.2, R + k * 1.8) + 'Z';
+      }
+      return `<path d="${d}"/>`;
+    })
+    .join('');
+window.tnmShadow = (v) => {
+  v = Math.max(0, Math.min(1, +v || 0));
+  document.documentElement.style.setProperty('--shadow', v);
+  try {
+    localStorage.setItem('tnm.shadow', v);
+  } catch (e) {}
+  return v;
+};
+try {
+  const v = localStorage.getItem('tnm.shadow');
+  if (v != null) document.documentElement.style.setProperty('--shadow', Math.max(0, Math.min(1, +v || 0)));
+} catch (e) {}
+function fxDelay(key, ms, now) {
+  const t = UI.fx[key];
+  if (t == null) return null;
+  if (now - t > ms) {
+    delete UI.fx[key];
+    return null;
+  }
+  return (t - now).toFixed(0);
+}
 function renderMap() {
   const svg = $('map');
-  const vw = W * COLS + W / 2 + 12,
-    vh = R * 1.5 * (ROWS - 1) + 2 * R + 12;
+  const vw = W * COLS + W / 2 + 4,
+    vh = 6 + (R * 1.5 * (ROWS - 1) + 2 * R) * SY + DROP + 10;
   svg.setAttribute('viewBox', `0 0 ${vw.toFixed(0)} ${vh.toFixed(0)}`);
   const shop = me(game),
     vis = game.phase === 'play' ? visible(game) : new Set();
@@ -4800,12 +4972,23 @@ function renderMap() {
     const tg = UI.card !== null ? CARDS[game.hand[UI.card]].tg : BRANDS[shop.brand][UI.skill].tg;
     can = new Set(targets(game, shop, tg));
   }
-  let h = DEFS;
+  const now = performance.now(),
+    first = !UI.cloud,
+    cloud = new Set(),
+    shown = new Set();
+  let h = DEFS + `<g class="shd" pointer-events="none">${SHD}</g>`;
   for (let i = 0; i < N; i++) {
     const [x, y] = center(i),
       hex = game.hex[i],
-      v = game.phase !== 'play' || !!game.over || vis.has(i);
-    h += `<g data-i="${i}"><polygon class="hex" points="${hexPts(x, y)}" fill="${v ? DIS[hex.d].fill : 'url(#cloud)'}"/>`;
+      v = game.phase !== 'play' || !!game.over || vis.has(i),
+      pts = hexPts(x, y);
+    if (!v) cloud.add(i);
+    else if (!first && !RM && UI.cloud.has(i)) UI.fx['f' + i] = now;
+    const fd = v ? fxDelay('f' + i, FLIP_MS, now) : null;
+    h += `<g data-i="${i}">`;
+    if (fd != null) h += `<polygon class="hit" points="${pts}" fill="none" pointer-events="all"/><g class="flip" style="--d:${fd}ms">`;
+    h += `<polygon class="hex" points="${hexPts(x, y, R - 1.6)}" fill="${v ? DIS[hex.d].fill : 'url(#cloud)'}"/><polygon points="${sidePts(x, y)}" fill="${v ? shade(DIS[hex.d].fill, 0.62) : '#16141a'}"/>`;
+    if (fd != null) h += `<polygon class="back" points="${pts}" fill="url(#cloud)"/>`;
     if (!v) h += `<text class="hq" x="${x}" y="${y + 5}" text-anchor="middle">?</text>`;
     else if (!owner(game, i) && !Object.values(game.npc).includes(i)) {
       if (hex.known || game.over)
@@ -4822,7 +5005,7 @@ function renderMap() {
         h += `<circle cx="${x}" cy="${y + 13}" r="5" fill="${TAGS[bk].c}" pointer-events="none"/>`;
       }
     }
-    h += '</g>';
+    h += fd != null ? '</g></g>' : '</g>';
   }
   for (const [k, i] of Object.entries(game.npc)) {
     if (game.phase === 'play' && !game.over && !vis.has(i)) continue;
@@ -4833,8 +5016,12 @@ function renderMap() {
     if (!sh.alive) continue;
     for (const b of sh.branches) {
       if (game.phase === 'play' && !game.over && !vis.has(b) && !sh.me) continue;
-      const [x, y] = center(b);
-      h += `<use href="#shop" x="${x - 22}" y="${y - 25}" width="44" height="44" style="color:${sh.color}" pointer-events="none"/>`;
+      const [x, y] = center(b),
+        key = 's' + sh.id + ':' + b;
+      shown.add(key);
+      if (!first && !RM && !UI.shown.has(key)) UI.fx[key] = Math.max(now, (UI.fx['f' + b] ?? -1e9) + FLIP_MS * 0.6);
+      const pd = fxDelay(key, POP_MS, now);
+      h += `<use href="#shop" x="${x - 22}" y="${y - 25}" width="44" height="44" ${pd != null ? `class="pop" style="--d:${pd}ms;color:${sh.color}"` : `style="color:${sh.color}"`} pointer-events="none"/>`;
     }
   }
   if (game.phase === 'play')
@@ -4897,7 +5084,7 @@ function renderMap() {
   if (shop && game.phase === 'play')
     for (const b of shop.branches) {
       const [x, y] = center(b);
-      h += `<g pointer-events="none"><rect x="${x - 13}" y="${y - R - 11}" width="26" height="13" rx="6.5" fill="${shop.color}"/><text x="${x}" y="${y - R - 1}" text-anchor="middle" class="melab">เรา</text>${UI.flash ? `<circle cx="${x}" cy="${y}" r="${R - 2}" fill="none" stroke="#ebe7f0" stroke-width="2" class="pulse"/>` : ''}</g>`;
+      h += `<g pointer-events="none"><rect x="${x - 13}" y="${y - R * SY - 11}" width="26" height="13" rx="6.5" fill="${shop.color}"/><text x="${x}" y="${y - R * SY - 1}" text-anchor="middle" class="melab">เรา</text>${UI.flash ? `<ellipse cx="${x}" cy="${y}" rx="${R - 2}" ry="${((R - 2) * SY).toFixed(1)}" fill="none" stroke="#ebe7f0" stroke-width="2" class="pulse"/>` : ''}</g>`;
     }
   for (const i of ok) {
     if (can.has(i)) continue;
@@ -4914,6 +5101,8 @@ function renderMap() {
     h += `<text class="hlab float" x="${x}" y="${y - 28}" text-anchor="middle" style="font-size:15px;fill:${UI.float.up ? '#7cc9a0' : '#ef8a62'}">${UI.float.t}</text>`;
     UI.float = null;
   }
+  UI.cloud = cloud;
+  UI.shown = shown;
   svg.innerHTML = h;
 }
 function tween(id, to, f) {
@@ -5188,7 +5377,7 @@ function renderInsp() {
     accent = '';
   if (game.phase === 'play' && !game.over) {
     if (UI.mode === 'coach' && UI.coachStep === 0)
-      h = `<h3>เริ่มไตรมาสแรก</h3><p>แตะการ์ดสองครั้งเพื่อใช้ ครั้งแรกการ์ดจะยกขึ้น แตะอีกครั้งเพื่อยืนยัน การ์ดที่ต้องเลือกที่แตะครั้งเดียว แล้วแตะช่องและกดยืนยัน แตะครั้งแรกจะเห็นรายละเอียดก่อนใช้ แต่ละไตรมาสมีกำลังทีม 3 แต้ม ใช้แล้วกด <b>จบไตรมาส</b></p><p>แถบเล็กใต้ช่องบอกว่าใครกินลูกค้าช่องนั้นไปเท่าไหร่ ธงคือฐานของร้านนั้น ลูกค้าย้ายออกยาก วงกลมคือซัพพลายเออร์ รีบยึดก่อนคู่แข่ง</p><p>แตะชื่อร้านด้านบนเพื่อดูเป้าหมาย ราคา และเงินที่คาดว่าจะได้ไตรมาสนี้</p><p class="i-why">แพ้ได้ทางเดียว: ขาดทุนติดกัน 3 ไตรมาสตอนเงินสดติดลบ</p><div class="i-act"><button class="go" data-a="coachnext">ถัดไป: รู้จักคู่แข่ง</button></div>`;
+      h = `<h3>เริ่มไตรมาสแรก</h3><p>แตะการ์ดสองครั้งเพื่อใช้ ครั้งแรกการ์ดจะยกขึ้น แตะอีกครั้งเพื่อยืนยัน การ์ดที่ต้องเลือกที่แตะครั้งเดียว แล้วแตะช่องและกดยืนยัน กดค้างที่การ์ดหรือช่องบนแผนที่เพื่ออ่านรายละเอียด แต่ละไตรมาสมีกำลังทีม 3 แต้ม ใช้แล้วกด <b>จบไตรมาส</b></p><p>แถบเล็กใต้ช่องบอกว่าใครกินลูกค้าช่องนั้นไปเท่าไหร่ ธงคือฐานของร้านนั้น ลูกค้าย้ายออกยาก วงกลมคือซัพพลายเออร์ รีบยึดก่อนคู่แข่ง</p><p>แตะชื่อร้านด้านบนเพื่อดูเป้าหมาย ราคา และเงินที่คาดว่าจะได้ไตรมาสนี้</p><p class="i-why">แพ้ได้ทางเดียว: ขาดทุนติดกัน 3 ไตรมาสตอนเงินสดติดลบ</p><div class="i-act"><button class="go" data-a="coachnext">ถัดไป: รู้จักคู่แข่ง</button></div>`;
     else if (UI.mode === 'coach')
       h =
         `<h3>คู่แข่งในเมืองนี้</h3><p style="font-size:13px;color:var(--mute)">ทั้งสองร้านเล่นด้วยกติกาเดียวกับเรา แค่เริ่มคนละที่ คนละทุน ใช้การ์ดส่องคู่แข่งเพื่อดูเงินและลูกค้าจริง</p>` +
@@ -5203,14 +5392,6 @@ function renderInsp() {
     else if (UI.mode === 'rival') {
       const x = game.shops.find((y) => y.id === UI.rival);
       h = `<div class="rcard" style="--c:${x.color};margin-top:0"><h4 style="color:${x.color}">${esc(x.name)}</h4><p>${esc(x.desc)}</p>${rivalStats(x)}</div>`;
-    } else if (
-      UI.armed &&
-      UI.mode === null &&
-      game.hand[UI.armed.ix] &&
-      !CARDS[game.hand[UI.armed.ix]].tg
-    ) {
-      h = cardDetail(UI.armed.ix) + '<p class="cf-sub">แตะการ์ดอีกครั้งเพื่อใช้</p>';
-      accent = CAT[CARDS[game.hand[UI.armed.ix]].cat].c;
     } else if (UI.armSk && UI.mode === null) {
       h = skillDetail(UI.armSk.k) + '<p class="cf-sub">แตะสกิลอีกครั้งเพื่อใช้</p>';
       accent = BRANDS[shop.brand].c;
@@ -5257,7 +5438,7 @@ function renderInsp() {
       const brand = BRANDS[shop.brand];
       h = `<div class="i-head"><h3>${esc(brand.pas.n)}</h3><span class="pill">Passive ทำงานเอง</span></div>${seg2()}<p class="i-body">${esc(UI.deep ? DEEP_SK[shop.brand].pas : brand.pas.d)}</p><p class="lore">${esc(brand.pas.k)}</p>`;
       accent = brand.c;
-    } else if (UI.mode === 'hex') h = hexInfo(UI.sel);
+    } else if (UI.mode === 'hex') h = hexBrief(UI.sel);
   }
   if (h && UI.mode !== 'hex')
     h = '<button class="hx-x" data-a="close" aria-label="ปิด">×</button>' + h;
@@ -5371,6 +5552,12 @@ function hexInfo(i) {
   h += `<div class="hx-n"><button class="ghost" data-district="${i}">รายละเอียดย่าน</button></div>`;
   return h + '</div>';
 }
+function hexBrief(i) {
+  const hex = game.hex[i],
+    x = `<button class="hx-x" data-a="close" aria-label="ปิด">×</button>`;
+  if (!visible(game).has(i)) return `<div class="hx">${x}<div class="hx-h"><b>ในหมอก</b></div></div>`;
+  return `<div class="hx">${x}<div class="hx-h"><b>${DIS[hex.d].n}</b></div><div class="hx-n">กดค้างที่ช่องเพื่อดูรายละเอียด <button class="ghost" data-district="${i}">รายละเอียดย่าน</button></div></div>`;
+}
 function renderBanner() {
   const b = $('banner');
   let h = '';
@@ -5406,7 +5593,7 @@ function tipsList() {
     for (const cardKey of game.hand) a.push(CARDS[cardKey].why);
   }
   return a.concat(EXTRA_TIPS, [
-    'แตะการ์ดหรือสกิลหนึ่งครั้งเพื่ออ่านรายละเอียดก่อนใช้ แตะช่องบนแผนที่เพื่อดูข้อมูลย่าน',
+    'กดค้างที่การ์ดหรือช่องบนแผนที่เพื่ออ่านรายละเอียด ปล่อยนิ้วเพื่อปิด',
   ]);
 }
 function ticker() {
@@ -5968,6 +6155,8 @@ async function playCode() {
     l: game.log.filter((x) => x.c !== undefined).map((x) => [x.t, x.c, x.cash]),
     a: game.tele.map((x) => [x.t, x.who, x.card, x.tg]),
     w: UI.clock,
+    f: UI.first,
+    x: UI.declines,
   };
   const raw = new TextEncoder().encode(JSON.stringify(d));
   try {
@@ -6329,36 +6518,88 @@ addEventListener('scroll', () => requestAnimationFrame(placeSpot), {
   passive: true,
 });
 addEventListener('resize', () => requestAnimationFrame(placeSpot));
-let press = null;
+const HOLD_MS = 400,
+  HOLD_SLOP = 10,
+  presses = new Map();
+let suppressClick = false;
+function holdShow(p) {
+  const box = $('hold');
+  if (!game || $('veil').innerHTML) return;
+  let h = '',
+    accent = '';
+  if (p.ix !== null) {
+    const k = game.hand[p.ix];
+    if (!k) return;
+    h = cardDetail(p.ix);
+    accent = CAT[CARDS[k].cat].c;
+  } else h = hexInfo(p.i);
+  box.innerHTML = h;
+  box.classList.remove('hide');
+  box.classList.toggle('up', p.y >= innerHeight / 2);
+  box.classList.toggle('card-mode', !!accent);
+  box.style.setProperty('--cc', accent);
+}
+function holdHide() {
+  $('hold').classList.add('hide');
+}
 document.addEventListener('pointerdown', (e) => {
-  const t = e.target.closest('#hand .card');
-  if (!t || game.phase !== 'play' || game.over || e.button > 0) return;
-  if (rewardPending()) return;
-  press = {
-    ix: +t.dataset.ix,
+  if (!game || game.phase !== 'play' || e.button > 0) return;
+  const c = e.target.closest('#hand .card'),
+    g = c ? null : e.target.closest('#map g[data-i]');
+  if (!c && !g) return;
+  if (c && (game.over || rewardPending())) return;
+  const p = {
+    ix: c ? +c.dataset.ix : null,
+    i: g ? +g.dataset.i : null,
     x: e.clientX,
     y: e.clientY,
     moved: false,
-    id: e.pointerId,
+    held: false,
   };
+  p.timer = setTimeout(() => {
+    p.held = true;
+    holdShow(p);
+  }, HOLD_MS);
+  presses.set(e.pointerId, p);
 });
 document.addEventListener('pointermove', (e) => {
-  if (
-    press &&
-    e.pointerId === press.id &&
-    !press.moved &&
-    Math.hypot(e.clientX - press.x, e.clientY - press.y) > 12
-  )
-    press.moved = true;
+  const p = presses.get(e.pointerId);
+  if (!p || p.moved || p.held) return;
+  if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > HOLD_SLOP) {
+    p.moved = true;
+    clearTimeout(p.timer);
+  }
 });
 document.addEventListener('pointerup', (e) => {
-  if (!press || e.pointerId !== press.id) return;
-  const p = press;
-  press = null;
-  if (!p.moved) tapCard(p.ix);
+  const p = presses.get(e.pointerId);
+  if (!p) return;
+  presses.delete(e.pointerId);
+  clearTimeout(p.timer);
+  holdHide();
+  if (p.held) {
+    suppressClick = true;
+    setTimeout(() => (suppressClick = false), 80);
+  } else if (p.ix !== null && !p.moved) tapCard(p.ix);
 });
-document.addEventListener('pointercancel', () => {
-  press = null;
+document.addEventListener('pointercancel', (e) => {
+  const p = presses.get(e.pointerId);
+  if (!p) return;
+  presses.delete(e.pointerId);
+  clearTimeout(p.timer);
+  holdHide();
+});
+document.addEventListener(
+  'click',
+  (e) => {
+    if (!suppressClick) return;
+    suppressClick = false;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+  },
+  true,
+);
+document.addEventListener('contextmenu', (e) => {
+  if (e.target.closest('#hand .card,#map g[data-i],.sk[data-sk]')) e.preventDefault();
 });
 function onClick(e) {
   const t = e.target.closest('button,[data-i]');
@@ -6509,6 +6750,7 @@ function onClick(e) {
     const i = UI.sel;
     sfx('play');
     placePlayer(game, UI.brand, i);
+    UI.first = i;
     tutRig();
     UI.sel = i;
     if (UI.tut) {
@@ -6663,6 +6905,7 @@ function onClick(e) {
     return;
   }
   if (id === 'skip') {
+    UI.declines.push(game.turn);
     tutEvent('reward');
     UI.offerPending = false;
     UI.report = null;
@@ -6714,11 +6957,16 @@ function start(data) {
   UI.tutStep = 0;
   UI.report = null;
   UI.seen = {};
+  UI.fx = {};
+  UI.cloud = null;
+  UI.shown = null;
   clearSel();
   UI.sel = null;
   UI.handTurn = -1;
   UI.num = {};
   UI.clock = [];
+  UI.first = null;
+  UI.declines = [];
   UI.t0 = performance.now();
   handEls.clear();
   $('hand').innerHTML = '';
