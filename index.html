@@ -4482,6 +4482,8 @@ async function playCode() {
     m: game.first ? 1 : 0,
     e: Math.round((performance.now() - UI.t0) / 1000),
     ts: Date.now(),
+    pid: pidGet(),
+    ft: firstSeen(),
     ac: UI.acts,
     tu: UI.tutLog,
   };
@@ -4776,7 +4778,7 @@ addEventListener('scroll', () => requestAnimationFrame(placeSpot), {
   passive: true,
 });
 addEventListener('resize', () => requestAnimationFrame(placeSpot));
-const BUILD = "1790b57";
+const BUILD = "edf3e66";
 const DISCORD = 'https://discord.gg/AetHs26Ht';
 const qp = (() => {
   try {
@@ -4933,12 +4935,47 @@ function privacySheet() {
 <p style="font-size:13px;color:var(--mute)">ช่วงทดสอบ ผู้ทำเกมอยากรู้ว่าเกมสนุกและเข้าใจง่ายไหม เกมทำงานปกติ ไม่ว่าคุณจะติ๊กหรือไม่</p>
 <h3>ถ้าคุณติ๊กยินยอม เกมจะส่ง</h3>
 <p class="lgp">รหัสผลเล่น: เมล็ดสุ่มของเกม แบรนด์ที่เล่น ผลแต่ละไตรมาส (ลูกค้า เงินสด) การ์ดที่เล่น จำนวนครั้งที่กดแต่ละปุ่ม เวลาที่ใช้ ขนาดหน้าจอ เวอร์ชันเกม เกมที่เท่าไรในเครื่องนี้ และรหัสผู้ทดสอบกับช่องทางจากลิงก์ที่ได้รับ (ถ้ามี) ส่งตอนจบเกม และถ้าปิดหน้าเว็บกลางเกม จะส่งรหัสของไตรมาสล่าสุด</p>
+<p class="lgp">ถ้าติ๊กยินยอม เกมสร้างรหัสสุ่มประจำเบราว์เซอร์นี้ (ไม่ผูกกับตัวคุณ ใช้ดูว่าเกมหลายตาเป็นเครื่องเดียวกัน) และวันที่เปิดเกมครั้งแรก ขอรหัสใหม่ได้ด้วยปุ่มข้างล่าง ซึ่งตัดความเชื่อมกับเกมเก่า</p>
 <h3>ไม่เก็บ</h3>
-<p class="lgp">ชื่อ อีเมล เบอร์โทร ตำแหน่ง รหัสอุปกรณ์ คุกกี้ และสิ่งที่คุณพิมพ์ ฐานข้อมูลของเราไม่บันทึกที่อยู่ IP (ผู้ให้บริการอินเทอร์เน็ตและ Cloudflare เห็น IP ตามปกติของการเชื่อมต่อ)</p>
+<p class="lgp">ชื่อ อีเมล เบอร์โทร ตำแหน่ง รหัสเครื่องหรือรหัสโฆษณา คุกกี้ และสิ่งที่คุณพิมพ์ ฐานข้อมูลของเราไม่บันทึกที่อยู่ IP (ผู้ให้บริการอินเทอร์เน็ตและ Cloudflare เห็น IP ตามปกติของการเชื่อมต่อ)</p>
 <h3>เก็บที่ไหน นานแค่ไหน ลบอย่างไร</h3>
-<p class="lgp">เก็บในฐานข้อมูลของ Cloudflare (ผู้ให้บริการภายนอก) เพื่อใช้ปรับปรุงเกมช่วงทดสอบ ขอลบได้ที่ห้อง Discord ของเกม โดยแจ้งรหัสผู้ทดสอบของคุณ ถ้าไม่มีรหัสผู้ทดสอบ ข้อมูลไม่ระบุตัว จึงลบเป็นรายคนไม่ได้ ช่วงทดสอบนี้เหมาะกับผู้เล่นอายุ 20 ปีขึ้นไป ถ้าอายุต่ำกว่านั้น ไม่ต้องติ๊ก</p>
+<p class="lgp">เก็บในฐานข้อมูลของ Cloudflare (ผู้ให้บริการภายนอก) เพื่อใช้ปรับปรุงเกมช่วงทดสอบ เก็บไม่เกิน 1 ปีนับจากวันที่ส่ง แล้วลบอัตโนมัติ ขอลบก่อนครบได้ที่ห้อง Discord ของเกม โดยแจ้งรหัสผู้ทดสอบของคุณ ถ้าไม่มีรหัสผู้ทดสอบ ข้อมูลไม่ระบุตัว จึงลบเป็นรายคนไม่ได้ ช่วงทดสอบนี้เหมาะกับผู้เล่นอายุ 20 ปีขึ้นไป ถ้าอายุต่ำกว่านั้น ไม่ต้องติ๊ก</p>
 <label class="lgp" style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="uplog" ${uplogOn() ? 'checked' : ''}><span>ส่งผลการเล่นแบบไม่ระบุตัวตนให้ทีมพัฒนา ติ๊กออกเมื่อไหร่ก็ได้</span></label>
-<div class="row"><button class="go" data-a="closesheet">เข้าใจแล้ว</button></div>`);
+<div class="row"><button class="ghost" data-a="pidreset">ขอรหัสสุ่มใหม่</button><button class="go" data-a="closesheet">เข้าใจแล้ว</button></div>`);
+}
+const PID = 'tnm.pid';
+const FIRST = 'tnm.first';
+function pidGet() {
+  if (!uplogOn()) return '';
+  try {
+    let v = localStorage.getItem(PID);
+    if (!/^[a-z0-9]{12}$/.test(v || '')) {
+      v = Array.from(crypto.getRandomValues(new Uint8Array(12)), (x) => 'abcdefghijklmnopqrstuvwxyz0123456789'[x % 36]).join('');
+      localStorage.setItem(PID, v);
+    }
+    return v;
+  } catch (e) {
+    return '';
+  }
+}
+function pidReset() {
+  try {
+    localStorage.removeItem(PID);
+    localStorage.removeItem(FIRST);
+  } catch (e) {}
+}
+function firstSeen() {
+  if (!uplogOn()) return 0;
+  try {
+    let v = parseInt(localStorage.getItem(FIRST), 10);
+    if (!(v > 0)) {
+      v = Date.now();
+      localStorage.setItem(FIRST, String(v));
+    }
+    return v;
+  } catch (e) {
+    return 0;
+  }
 }
 const COL_KEY = 'tnm.collection';
 const colEmpty = () => ({ v: 1, cards: {}, wins: 0, games: 0 });
@@ -5174,6 +5211,11 @@ function onClick(e) {
   if (a === 'hintok') {
     hintSave([...hintsSeen(), hit.dataset.k]);
     renderTut();
+    return;
+  }
+  if (a === 'pidreset') {
+    pidReset();
+    toast('ขอรหัสสุ่มใหม่แล้ว');
     return;
   }
   if (a === 'privacy') {
