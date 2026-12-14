@@ -16,7 +16,7 @@
 <h1>ตลาดในหมอก</h1>
 <p>เกมการ์ดบริหารร้าน สวมแบรนด์จริง เปิดร้านในเมืองที่ยังไม่รู้ว่าลูกค้าเป็นใคร แล้วประคองร้านให้รอดครบ 6 ปี</p>
 <ol class="steps"><li>เลือกแบรนด์</li><li>เปิดร้านแรกตรงไหนก็ได้</li><li>เล่นการ์ดทีละไตรมาส</li></ol>
-<p class="modelab">เลือกโหมดก่อน แล้วค่อยเลือกแบรนด์</p><div class="modes" role="group" aria-label="โหมด"><button data-mode="tut" class="on">โหมดสอนเล่น <small>แนะนำ</small></button><button data-mode="normal">โหมดปกติ</button></div><button class="ghost hintreset" data-a="hintreset">เริ่มคำแนะนำใหม่</button> <button class="ghost hintreset" data-a="collection">คอลเลกชัน</button> <a class="ghost hintreset" id="discord" href="https://discord.gg/AetHs26Ht" target="_blank" rel="noopener noreferrer">คุยกับทีม (Discord)</a>
+<p class="modelab">เลือกโหมดก่อน แล้วค่อยเลือกแบรนด์</p><div class="modes" role="group" aria-label="โหมด"><button data-mode="tut" class="on">โหมดสอนเล่น <small>แนะนำ</small></button><button data-mode="normal">โหมดปกติ</button></div><button class="ghost hintreset" data-a="hintreset">เริ่มคำแนะนำใหม่</button> <button class="ghost hintreset" data-a="collection">คอลเลกชัน</button> <button class="ghost hintreset" data-a="privacy">เราเก็บอะไร</button> <a class="ghost hintreset" id="discord" href="https://discord.gg/AetHs26Ht" target="_blank" rel="noopener noreferrer">คุยกับทีม (Discord)</a>
 </div>
 <div class="rail" id="rail" role="listbox" aria-label="แบรนด์"></div>
 <p class="foot" style="padding:0 20px">เดโมทดลอง ชื่อแบรนด์ในเกมเป็นชื่อสมมติที่ได้แรงบันดาลใจจากเคสจริง ตัวเลขในเกมไม่ใช่ข้อมูลจริง</p>
@@ -1690,10 +1690,14 @@ function giveBotBrand(game, b) {
   b.deckBrand = brand;
   b.deck.push(...[brand + '_s1', brand + '_s2'].filter((k) => !BOT_SKIPPED_ABILITIES.includes(k)));
 }
+const botTargetOk = (game, b, a) => {
+  const tg = CARDS[a.k].tg;
+  return !tg || tg === 'tag' || targets(game, b, tg).includes(a.t);
+};
 function botPlayPlan(game, b, note) {
   if (!RULES.botHands) {
     for (const a of b.plan || [])
-      if (canPlay(game, b, a.k, 9) === null) {
+      if (canPlay(game, b, a.k, 9) === null && botTargetOk(game, b, a)) {
         const r = play(game, b, a.k, a.t);
         if (r) note(r);
       }
@@ -1702,7 +1706,7 @@ function botPlayPlan(game, b, note) {
   let ap = 3;
   for (const a of b.plan || []) {
     const ix = b.hand.indexOf(a.k);
-    if (ix < 0 || canPlay(game, b, a.k, 9) !== null) continue;
+    if (ix < 0 || canPlay(game, b, a.k, 9) !== null || !botTargetOk(game, b, a)) continue;
     const r = play(game, b, a.k, a.t);
     if (r) note(r);
     ap -= CARDS[a.k].ap;
@@ -2052,7 +2056,7 @@ function startTurn(game, rewards) {
     }
     if (e === 'viral') {
       game.trend[6] *= 1.25;
-      game.events.push('คลิปรีวิวร้านฮิต สายไวรัลเพิ่ม 25% → ใช้ครีเอเตอร์หรือเจาะแท็กสายไวรัล');
+      game.events.push('คลิปรีวิวร้านฮิต สายไวรัลเพิ่ม 25% → เจาะแท็กสายไวรัลได้เลย');
     }
     if (e === 'new') {
       game.trend[8] *= 1.3;
@@ -4321,7 +4325,7 @@ function mySheet() {
   h += `<h3>กำไรแต่ละไตรมาส</h3>${profitChart(s.hist)}<h3>เงินสด</h3>${cashChart(s.hist)}`;
   if (s.debt)
     h += `<h3>หนี้</h3><div class="kv">${row('เงื่อนไขนักลงทุน', 'ลูกค้า ' + s.debt.target + ' คน ภายในไตรมาส ' + s.debt.due)}${row('ถ้าไม่ถึง', 'จ่ายคืน ฿75k')}</div>`;
-  h += `<div class="row"><button class="ghost" id="share">คัดลอกผลการเล่น</button><button id="pointme">ชี้ร้านเราบนแผนที่</button><button class="go" data-a="closesheet">ปิด</button></div>`;
+  h += `<div class="row"><button id="pointme">ชี้ร้านเราบนแผนที่</button><button class="go" data-a="closesheet">ปิด</button></div>`;
   sheet(h);
 }
 const DIS_D = {
@@ -4445,7 +4449,8 @@ function final() {
       .join('') +
     '</div>';
   colOnFinal();
-  h += `<div id="colreward">${colRewardHtml()}</div><p class="lore" style="margin-top:12px">${esc(BRANDS[shop.brand].real)}</p><div class="row"><button class="ghost" id="share">คัดลอกผลการเล่น</button><button id="seemap">ดูแผนที่เฉลย</button><button class="go" id="again">เล่นอีกครั้ง</button></div>${uplogRow()}`;
+  lastRunClear();
+  h += `<div id="colreward">${colRewardHtml()}</div><p class="lore" style="margin-top:12px">${esc(BRANDS[shop.brand].real)}</p><div class="row"><button id="seemap">ดูแผนที่เฉลย</button><button class="go" id="again">เล่นอีกครั้ง</button></div>${uplogRow()}`;
   for (const hex of game.hex) hex.known = true;
   sheet(h);
   uplogSend();
@@ -4458,7 +4463,7 @@ function snap() {
 async function playCode() {
   const shop = me(game);
   const d = {
-    v: 3,
+    v: 4,
     s: game.seed,
     b: shop.brand,
     o: game.over ? game.over.why : null,
@@ -4468,6 +4473,17 @@ async function playCode() {
     f: UI.first,
     x: UI.declines,
     r: RULES_ID,
+    t: TESTER,
+    g: SRC,
+    bd: BUILD,
+    vw: [innerWidth, innerHeight],
+    co: matchMedia('(pointer: coarse)').matches ? 1 : 0,
+    n: UI.startN || 0,
+    m: game.first ? 1 : 0,
+    e: Math.round((performance.now() - UI.t0) / 1000),
+    ts: Date.now(),
+    ac: UI.acts,
+    tu: UI.tutLog,
   };
   const raw = new TextEncoder().encode(JSON.stringify(d));
   try {
@@ -4482,27 +4498,6 @@ async function playCode() {
   } catch (e) {
     return JSON.stringify(d);
   }
-}
-async function sharePlay(btn) {
-  const code = await playCode(),
-    shop = me(game);
-  const text =
-    'ผลเล่น ตลาดในหมอก (' +
-    BRANDS[shop.brand].n +
-    ' ไตรมาส ' +
-    Math.min(game.turn, MAXT) +
-    ')\n' +
-    code;
-  try {
-    await navigator.clipboard.writeText(text);
-    btn.textContent = 'คัดลอกแล้ว วางในแชตได้เลย';
-    return;
-  } catch (e) {}
-  sheet(
-    `<h2>คัดลอกผลการเล่น</h2><p style="font-size:13px;color:var(--mute)">กดค้างที่กล่องแล้วเลือกคัดลอก</p><textarea class="codebox" readonly>${esc(text)}</textarea><div class="row"><button class="go" data-a="closesheet">ปิด</button></div>`,
-  );
-  const ta = document.querySelector('.codebox');
-  ta && ta.select();
 }
 function legendSheet() {
   const ic = (inner, vb = '0 0 44 44') =>
@@ -4610,7 +4605,8 @@ const HINTS = [
 ];
 function hintsSeen() {
   try {
-    return JSON.parse(localStorage.getItem('tnm.hints')) || [];
+    const v = JSON.parse(localStorage.getItem('tnm.hints'));
+    return Array.isArray(v) ? v : [];
   } catch (e) {
     return [];
   }
@@ -4662,6 +4658,10 @@ function renderTut() {
     box.innerHTML = `<div class="tut-top"><span>เคล็ดลับ</span><button class="hx-x" data-a="tutoff" aria-label="ปิดโหมดสอนเล่น">×</button></div><p>${tutText(hint)}</p><div class="tut-actions"><button class="go" data-a="hintok" data-k="${hint.k}">เข้าใจแล้ว</button></div>`;
     requestAnimationFrame(placeSpot);
     return;
+  }
+  if (UI.tutLast !== UI.tutStep) {
+    UI.tutLast = UI.tutStep;
+    UI.tutLog.push([UI.tutStep, Math.round((performance.now() - UI.t0) / 1000)]);
   }
   box.className = 'tut ' + st.pos;
   document.body.dataset.tut = st.pos;
@@ -4776,7 +4776,48 @@ addEventListener('scroll', () => requestAnimationFrame(placeSpot), {
   passive: true,
 });
 addEventListener('resize', () => requestAnimationFrame(placeSpot));
-const UPLOG_URL = window.TNM_UPLOG_URL || '';
+const BUILD = "1790b57";
+const DISCORD = 'https://discord.gg/AetHs26Ht';
+const qp = (() => {
+  try {
+    return new URLSearchParams(location.search);
+  } catch (e) {
+    return new URLSearchParams('');
+  }
+})();
+const cleanTag = (v) => String(v || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 12);
+const TESTER = (() => {
+  const fresh = cleanTag(qp.get('tester'));
+  try {
+    if (fresh) localStorage.setItem('tnm.tester', fresh);
+    return fresh || cleanTag(localStorage.getItem('tnm.tester'));
+  } catch (e) {
+    return fresh;
+  }
+})();
+const SRC = cleanTag(qp.get('src'));
+function lastRunSave(quarter) {
+  const seed = game.seed;
+  playCode().then((c) => {
+    try {
+      if (!game.over && game.seed === seed) localStorage.setItem('tnm.lastrun', JSON.stringify({ c, q: quarter, s: seed }));
+    } catch (e) {}
+  });
+}
+function lastRunClear() {
+  try {
+    localStorage.removeItem('tnm.lastrun');
+  } catch (e) {}
+}
+function lastRunGet() {
+  try {
+    const r = JSON.parse(localStorage.getItem('tnm.lastrun'));
+    return r && typeof r.c === 'string' && Number.isInteger(r.q) ? r : null;
+  } catch (e) {
+    return null;
+  }
+}
+const UPLOG_URL = window.TNM_UPLOG_URL ?? 'https://tnm-log.salmonslash.workers.dev/';
 function uplogOn() {
   try {
     return localStorage.getItem('tnm.uplog') === '1';
@@ -4786,21 +4827,52 @@ function uplogOn() {
 }
 function uplogRow() {
   if (!UPLOG_URL) return '';
-  return `<label class="lgp" style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="uplog" ${uplogOn() ? 'checked' : ''}><span>ส่งผลการเล่นนี้แบบไม่ระบุตัวตนให้ทีมพัฒนา ส่งเฉพาะรหัสผลเล่น (เมล็ดสุ่ม การ์ดที่เล่น ผลแต่ละไตรมาส) ไม่ส่งชื่อ อุปกรณ์ หรือข้อมูลส่วนตัว ติ๊กออกเมื่อไหร่ก็ได้ ไม่ติ๊กเกมก็เล่นได้ปกติ</span></label>`;
+  return `<label class="lgp" style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="uplog" ${uplogOn() ? 'checked' : ''}><span>ส่งผลการเล่นนี้ให้ทีมพัฒนาแบบไม่ระบุตัวตน (เราเก็บอะไร: ปุ่มในหน้าแรก) ติ๊กออกได้ตลอด</span></label><p class="lgp" id="upstat" aria-live="polite"></p>`;
 }
-async function uplogSend() {
-  if (!UPLOG_URL || !uplogOn() || UI.upSent === game.seed) return;
-  UI.upSent = game.seed;
+const PEND = 'tnm.pending';
+const pendGet = () => {
+  try {
+    const v = localStorage.getItem(PEND);
+    return v && v.startsWith('TNM2.') ? v : '';
+  } catch (e) {
+    return '';
+  }
+};
+const pendSet = (v) => {
+  try {
+    if (v) localStorage.setItem(PEND, v);
+    else localStorage.removeItem(PEND);
+  } catch (e) {}
+};
+async function uplogPost(code) {
   try {
     await fetch(UPLOG_URL, {
       method: 'POST',
+      mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain' },
-      body: await playCode(),
+      body: code,
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
       keepalive: true,
     });
-  } catch (e) {}
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function uplogStatus(t) {
+  const el = document.getElementById('upstat');
+  if (el) el.textContent = t;
+}
+async function uplogSend() {
+  if (!UPLOG_URL || !uplogOn() || !game.over || UI.upSent === game.seed) return;
+  UI.upSent = game.seed;
+  const code = await playCode();
+  pendSet(code);
+  uplogStatus('กำลังส่งผลให้ทีมพัฒนา');
+  const ok = await uplogPost(code);
+  if (ok) pendSet('');
+  uplogStatus(ok ? 'ส่งผลให้ทีมพัฒนาแล้ว ขอบคุณ' : 'ส่งไม่ได้ตอนนี้ เกมจะลองส่งใหม่ครั้งหน้าที่เปิด');
 }
 document.addEventListener('change', (e) => {
   if (!e.target || e.target.id !== 'uplog') return;
@@ -4809,6 +4881,65 @@ document.addEventListener('change', (e) => {
   } catch (err) {}
   uplogSend();
 });
+function bumpStarts() {
+  try {
+    const n = (parseInt(localStorage.getItem('tnm.starts'), 10) || 0) + 1;
+    localStorage.setItem('tnm.starts', String(n));
+    return n;
+  } catch (e) {
+    return 1;
+  }
+}
+function countAct(k) {
+  if (!k || typeof k !== 'string') return;
+  const m = UI.acts || (UI.acts = {});
+  if (k in m || Object.keys(m).length < 40) m[k] = (m[k] || 0) + 1;
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest && e.target.closest('a[href^="https://discord.gg"]')) countAct('discord');
+});
+function uplogAbandon() {
+  if (!uplogOn() || !game || game.over || game.phase !== 'play') return;
+  const r = lastRunGet();
+  if (!r || UI.abSent === r.s + ':' + r.q) return;
+  UI.abSent = r.s + ':' + r.q;
+  uplogPost(r.c);
+}
+function uplogFlush() {
+  if (!UPLOG_URL || !uplogOn()) return;
+  const p = pendGet();
+  if (p) uplogPost(p).then((ok) => ok && pendSet(''));
+  const r = lastRunGet();
+  if (r) uplogPost(r.c).then((ok) => ok && lastRunClear());
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') uplogAbandon();
+});
+addEventListener('pagehide', uplogAbandon);
+const privSeen = () => {
+  try {
+    return localStorage.getItem('tnm.privseen') === '1';
+  } catch (e) {
+    return true;
+  }
+};
+const privMark = () => {
+  try {
+    localStorage.setItem('tnm.privseen', '1');
+  } catch (e) {}
+};
+function privacySheet() {
+  sheet(`<h2>เราเก็บอะไร</h2>
+<p style="font-size:13px;color:var(--mute)">ช่วงทดสอบ ผู้ทำเกมอยากรู้ว่าเกมสนุกและเข้าใจง่ายไหม เกมทำงานปกติ ไม่ว่าคุณจะติ๊กหรือไม่</p>
+<h3>ถ้าคุณติ๊กยินยอม เกมจะส่ง</h3>
+<p class="lgp">รหัสผลเล่น: เมล็ดสุ่มของเกม แบรนด์ที่เล่น ผลแต่ละไตรมาส (ลูกค้า เงินสด) การ์ดที่เล่น จำนวนครั้งที่กดแต่ละปุ่ม เวลาที่ใช้ ขนาดหน้าจอ เวอร์ชันเกม เกมที่เท่าไรในเครื่องนี้ และรหัสผู้ทดสอบกับช่องทางจากลิงก์ที่ได้รับ (ถ้ามี) ส่งตอนจบเกม และถ้าปิดหน้าเว็บกลางเกม จะส่งรหัสของไตรมาสล่าสุด</p>
+<h3>ไม่เก็บ</h3>
+<p class="lgp">ชื่อ อีเมล เบอร์โทร ตำแหน่ง รหัสอุปกรณ์ คุกกี้ และสิ่งที่คุณพิมพ์ ฐานข้อมูลของเราไม่บันทึกที่อยู่ IP (ผู้ให้บริการอินเทอร์เน็ตและ Cloudflare เห็น IP ตามปกติของการเชื่อมต่อ)</p>
+<h3>เก็บที่ไหน นานแค่ไหน ลบอย่างไร</h3>
+<p class="lgp">เก็บในฐานข้อมูลของ Cloudflare (ผู้ให้บริการภายนอก) เพื่อใช้ปรับปรุงเกมช่วงทดสอบ ขอลบได้ที่ห้อง Discord ของเกม โดยแจ้งรหัสผู้ทดสอบของคุณ ถ้าไม่มีรหัสผู้ทดสอบ ข้อมูลไม่ระบุตัว จึงลบเป็นรายคนไม่ได้ ช่วงทดสอบนี้เหมาะกับผู้เล่นอายุ 20 ปีขึ้นไป ถ้าอายุต่ำกว่านั้น ไม่ต้องติ๊ก</p>
+<label class="lgp" style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="uplog" ${uplogOn() ? 'checked' : ''}><span>ส่งผลการเล่นแบบไม่ระบุตัวตนให้ทีมพัฒนา ติ๊กออกเมื่อไหร่ก็ได้</span></label>
+<div class="row"><button class="go" data-a="closesheet">เข้าใจแล้ว</button></div>`);
+}
 const COL_KEY = 'tnm.collection';
 const colEmpty = () => ({ v: 1, cards: {}, wins: 0, games: 0 });
 const colAbility = () => Object.keys(CARDS).filter((k) => CARDS[k].brand);
@@ -4999,6 +5130,7 @@ function onClick(e) {
   const id = hit.id,
     a = hit.dataset.a,
     shop = game && me(game);
+  countAct(a || id);
   if (!hit.closest('#hand .card') && disarm()) (renderHand(), renderCtrl());
   if (hit.dataset.b !== undefined && game.phase === 'brand') {
     if (UI.tut && hit.dataset.b !== UI.pick) {
@@ -5042,6 +5174,10 @@ function onClick(e) {
   if (a === 'hintok') {
     hintSave([...hintsSeen(), hit.dataset.k]);
     renderTut();
+    return;
+  }
+  if (a === 'privacy') {
+    privacySheet();
     return;
   }
   if (a === 'collection') {
@@ -5161,6 +5297,7 @@ function onClick(e) {
     if (UI.tut) game.first = 1;
     placePlayer(game, UI.brand, cell);
     UI.first = cell;
+    UI.startN = bumpStarts();
     UI.sel = cell;
     if (UI.tut) {
       UI.mode = null;
@@ -5276,6 +5413,7 @@ function onClick(e) {
     UI.clock.push([quarter, Math.round(performance.now() - c0), Math.round((performance.now() - UI.t0) / 1000)]);
     render();
     report(rp);
+    lastRunSave(quarter);
     tutEvent('endTurn');
     return;
   }
@@ -5350,10 +5488,6 @@ function onClick(e) {
     playReplay();
     return;
   }
-  if (id === 'share') {
-    sharePlay(hit);
-    return;
-  }
   if (id === 'again' || id === 'again2') {
     closeSheet();
     start({});
@@ -5395,6 +5529,9 @@ function start(data) {
   UI.clock = [];
   UI.first = null;
   UI.declines = [];
+  UI.acts = {};
+  UI.tutLog = [];
+  UI.tutLast = -1;
   UI.t0 = performance.now();
   handEls.clear();
   $('hand').innerHTML = '';
@@ -5407,6 +5544,11 @@ function start(data) {
   }
   render();
   ticker();
+  uplogFlush();
+  if (TESTER && !privSeen()) {
+    privMark();
+    privacySheet();
+  }
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
